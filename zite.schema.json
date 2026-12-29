@@ -1,0 +1,1765 @@
+{
+  "tables": [
+    {
+      "id": "toT5JobivRk",
+      "sdkName": "userPreferences",
+      "name": "User Preferences",
+      "primaryFieldId": "fwuyZx9D7k9",
+      "fields": [
+        {
+          "id": "fwuyZx9D7k9",
+          "sdkName": "preferenceKey",
+          "definition": {
+            "name": "Preference Key",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f5UPCmtihb8",
+          "sdkName": "owner",
+          "definition": {
+            "name": "Owner",
+            "type": "user",
+            "template": {
+              "internalOnly": false,
+              "allowMultiple": false,
+              "deleteRowWhenUserDeleted": true
+            }
+          }
+        },
+        {
+          "id": "f8gppjaWyvL",
+          "sdkName": "data",
+          "definition": {
+            "name": "Data",
+            "type": "long_text",
+            "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "tqw7zuRGHiT",
+      "sdkName": "toolBookmarks",
+      "name": "Tool Bookmarks",
+      "primaryFieldId": "fpUxXT3W2tP",
+      "fields": [
+        {
+          "id": "fpUxXT3W2tP",
+          "sdkName": "toolId",
+          "definition": {
+            "name": "Tool Id",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fgRsaobZiRp",
+          "sdkName": "user",
+          "definition": {
+            "name": "User",
+            "type": "user",
+            "template": {
+              "internalOnly": false,
+              "allowMultiple": false,
+              "deleteRowWhenUserDeleted": true
+            }
+          }
+        },
+        {
+          "id": "f6HkjLTvdCR",
+          "sdkName": "bookmarkedAt",
+          "definition": {
+            "name": "Bookmarked At",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "thSgk9euZSt",
+      "sdkName": "suggestions",
+      "name": "Suggestions",
+      "primaryFieldId": "fbpFVbJV4Zi",
+      "fields": [
+        {
+          "id": "fbpFVbJV4Zi",
+          "sdkName": "title",
+          "definition": {
+            "name": "Title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "foa96KBzXDc",
+          "sdkName": "body",
+          "definition": {
+            "name": "Body",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f1QWEfuCNX1",
+          "sdkName": "username",
+          "definition": {
+            "name": "Username",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fkpQ6xCW7W2",
+          "sdkName": "author",
+          "definition": {
+            "name": "Author",
+            "type": "user",
+            "template": {
+              "internalOnly": false,
+              "allowMultiple": false,
+              "deleteRowWhenUserDeleted": false
+            }
+          }
+        },
+        {
+          "id": "fjX8XRuig61",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "sZpj",
+                  "label": "New",
+                  "color": "blue"
+                },
+                {
+                  "value": "87tA",
+                  "label": "Reviewed",
+                  "color": "yellow"
+                },
+                {
+                  "value": "iqap",
+                  "label": "Accepted",
+                  "color": "green"
+                },
+                {
+                  "value": "5AG8",
+                  "label": "Declined",
+                  "color": "red"
+                }
+              ],
+              "defaultValue": "sZpj",
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fqX1kLZvPvJ",
+          "sdkName": "submittedAt",
+          "definition": {
+            "name": "Submitted At",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ttVKsbYKPDn",
+      "sdkName": "communityMessages",
+      "name": "Community Messages",
+      "primaryFieldId": "fu93z5Jxzwj",
+      "fields": [
+        {
+          "id": "fu93z5Jxzwj",
+          "sdkName": "message",
+          "definition": {
+            "name": "Message",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fxjFj39cBiR",
+          "sdkName": "username",
+          "definition": {
+            "name": "Username",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fvH5Rnq3Riw",
+          "sdkName": "topic",
+          "definition": {
+            "name": "Topic",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f7H5C7XU5gL",
+          "sdkName": "author",
+          "definition": {
+            "name": "Author",
+            "type": "user",
+            "template": {
+              "internalOnly": false,
+              "allowMultiple": false,
+              "deleteRowWhenUserDeleted": false
+            }
+          }
+        },
+        {
+          "id": "frRDijrzosK",
+          "sdkName": "isAdmin",
+          "definition": {
+            "name": "Is Admin",
+            "type": "checkbox",
+            "template": {}
+          }
+        },
+        {
+          "id": "fbYU7YXq1zA",
+          "sdkName": "likes",
+          "definition": {
+            "name": "Likes",
+            "type": "number",
+            "template": {
+              "defaultValue": 0,
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "fnEqsih9pq6",
+          "sdkName": "postedAt",
+          "definition": {
+            "name": "Posted At",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tre9syHPEt8",
+      "sdkName": "prismatixProjects",
+      "name": "Prismatix Projects",
+      "primaryFieldId": "frNmgFWP7Fq",
+      "fields": [
+        {
+          "id": "frNmgFWP7Fq",
+          "sdkName": "projectKey",
+          "definition": {
+            "name": "Project Key",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fx5VFboBCeE",
+          "sdkName": "owner",
+          "definition": {
+            "name": "Owner",
+            "type": "user",
+            "template": {
+              "internalOnly": false,
+              "allowMultiple": false,
+              "deleteRowWhenUserDeleted": false
+            }
+          }
+        },
+        {
+          "id": "f7PKRbotodH",
+          "sdkName": "kind",
+          "definition": {
+            "name": "Kind",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ftugADmWrim",
+          "sdkName": "name",
+          "definition": {
+            "name": "Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fta1xHc5eY8",
+          "sdkName": "data",
+          "definition": {
+            "name": "Data",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f5pNM29cnVe",
+          "sdkName": "shareCode",
+          "definition": {
+            "name": "Share Code",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fcpU8mAGCgT",
+          "sdkName": "members",
+          "definition": {
+            "name": "Members",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fhGqvrvyS6N",
+          "sdkName": "rev",
+          "definition": {
+            "name": "Rev",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f6RmPTjuS7Y",
+          "sdkName": "updatedMs",
+          "definition": {
+            "name": "Updated Ms",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "fb6mmcwEXUq",
+          "sdkName": "deleted",
+          "definition": {
+            "name": "Deleted",
+            "type": "checkbox",
+            "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "tig4msrHzvb",
+      "sdkName": "musicProjects",
+      "name": "Music Projects",
+      "primaryFieldId": "fu8DF9xkBjL",
+      "fields": [
+        {
+          "id": "fu8DF9xkBjL",
+          "sdkName": "title",
+          "definition": {
+            "name": "Title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ftjuELZUBfA",
+          "sdkName": "bpm",
+          "definition": {
+            "name": "Bpm",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 0
+            }
+          }
+        },
+        {
+          "id": "fm7iAq4hmDL",
+          "sdkName": "key",
+          "definition": {
+            "name": "Key",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "gTj4",
+                  "label": "C",
+                  "color": "blue"
+                },
+                {
+                  "value": "ibAG",
+                  "label": "C#",
+                  "color": "blue"
+                },
+                {
+                  "value": "uw22",
+                  "label": "D",
+                  "color": "cyan"
+                },
+                {
+                  "value": "3y3S",
+                  "label": "D#",
+                  "color": "cyan"
+                },
+                {
+                  "value": "3Mvt",
+                  "label": "E",
+                  "color": "teal"
+                },
+                {
+                  "value": "7JQ5",
+                  "label": "F",
+                  "color": "green"
+                },
+                {
+                  "value": "dXVK",
+                  "label": "F#",
+                  "color": "green"
+                },
+                {
+                  "value": "bTYV",
+                  "label": "G",
+                  "color": "yellow"
+                },
+                {
+                  "value": "pHPB",
+                  "label": "G#",
+                  "color": "yellow"
+                },
+                {
+                  "value": "dmLQ",
+                  "label": "A",
+                  "color": "orange"
+                },
+                {
+                  "value": "95N5",
+                  "label": "A#",
+                  "color": "orange"
+                },
+                {
+                  "value": "uFwG",
+                  "label": "B",
+                  "color": "red"
+                },
+                {
+                  "value": "65Qw",
+                  "label": "Am",
+                  "color": "purple"
+                },
+                {
+                  "value": "9tRW",
+                  "label": "Bm",
+                  "color": "purple"
+                },
+                {
+                  "value": "bKao",
+                  "label": "Cm",
+                  "color": "pink"
+                },
+                {
+                  "value": "qooT",
+                  "label": "Dm",
+                  "color": "pink"
+                },
+                {
+                  "value": "imLK",
+                  "label": "Em",
+                  "color": "gray"
+                },
+                {
+                  "value": "hJKn",
+                  "label": "Fm",
+                  "color": "gray"
+                },
+                {
+                  "value": "dwUm",
+                  "label": "Gm",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "f8VY8Ru7u7z",
+          "sdkName": "timeSignature",
+          "definition": {
+            "name": "Time Signature",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "24kj",
+                  "label": "4/4",
+                  "color": "blue"
+                },
+                {
+                  "value": "htrJ",
+                  "label": "3/4",
+                  "color": "green"
+                },
+                {
+                  "value": "wbLF",
+                  "label": "6/8",
+                  "color": "purple"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fnAYvwsRAGm",
+          "sdkName": "owner",
+          "definition": {
+            "name": "Owner",
+            "type": "user",
+            "template": {
+              "internalOnly": false,
+              "allowMultiple": false,
+              "deleteRowWhenUserDeleted": false
+            }
+          }
+        },
+        {
+          "id": "fh5FdH2eRc3",
+          "sdkName": "versions",
+          "definition": {
+            "name": "Versions",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fcUV7CVH15Y",
+          "sdkName": "updatedAt",
+          "definition": {
+            "name": "Updated At",
+            "type": "updated_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        },
+        {
+          "id": "ff5GE44duLn",
+          "sdkName": "tracks",
+          "definition": {
+            "name": "Tracks",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t4c68qqzLRi",
+              "isInverse": true,
+              "allowMultiple": false,
+              "inverseFieldId": "ftG7bNiYyA5"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "t4c68qqzLRi",
+      "sdkName": "tracks",
+      "name": "Tracks",
+      "primaryFieldId": "faMrAGiEvi2",
+      "fields": [
+        {
+          "id": "faMrAGiEvi2",
+          "sdkName": "name",
+          "definition": {
+            "name": "Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ftG7bNiYyA5",
+          "sdkName": "project",
+          "definition": {
+            "name": "Project",
+            "type": "linked_record",
+            "template": {
+              "tableId": "tig4msrHzvb",
+              "isInverse": false,
+              "allowMultiple": false,
+              "inverseFieldId": "ff5GE44duLn"
+            }
+          }
+        },
+        {
+          "id": "fikPDThQgia",
+          "sdkName": "type",
+          "definition": {
+            "name": "Type",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "vfE8",
+                  "label": "Drums",
+                  "color": "red"
+                },
+                {
+                  "value": "ufey",
+                  "label": "Bass",
+                  "color": "orange"
+                },
+                {
+                  "value": "rX3u",
+                  "label": "Keys",
+                  "color": "yellow"
+                },
+                {
+                  "value": "gg6Y",
+                  "label": "Lead",
+                  "color": "green"
+                },
+                {
+                  "value": "8rkK",
+                  "label": "Pad",
+                  "color": "teal"
+                },
+                {
+                  "value": "oV5k",
+                  "label": "Guitar",
+                  "color": "cyan"
+                },
+                {
+                  "value": "3bwD",
+                  "label": "Strings",
+                  "color": "blue"
+                },
+                {
+                  "value": "krsd",
+                  "label": "Brass",
+                  "color": "purple"
+                },
+                {
+                  "value": "jF4F",
+                  "label": "Vocal",
+                  "color": "pink"
+                },
+                {
+                  "value": "arHT",
+                  "label": "FX",
+                  "color": "gray"
+                },
+                {
+                  "value": "bHZ7",
+                  "label": "Audio",
+                  "color": "gray"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fvxKht6upd4",
+          "sdkName": "volume",
+          "definition": {
+            "name": "Volume",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 0
+            }
+          }
+        },
+        {
+          "id": "f565aFn8neG",
+          "sdkName": "pan",
+          "definition": {
+            "name": "Pan",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 0
+            }
+          }
+        },
+        {
+          "id": "f1TRMs3Xkjp",
+          "sdkName": "muted",
+          "definition": {
+            "name": "Muted",
+            "type": "checkbox",
+            "template": {}
+          }
+        },
+        {
+          "id": "fjYwLkb6tGz",
+          "sdkName": "soloed",
+          "definition": {
+            "name": "Soloed",
+            "type": "checkbox",
+            "template": {}
+          }
+        },
+        {
+          "id": "fa4fccCvkJm",
+          "sdkName": "color",
+          "definition": {
+            "name": "Color",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f8CUp45junf",
+          "sdkName": "orderIndex",
+          "definition": {
+            "name": "Order Index",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 0
+            }
+          }
+        },
+        {
+          "id": "f871B6zdzqa",
+          "sdkName": "clips",
+          "definition": {
+            "name": "Clips",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t8zvc24x415",
+              "isInverse": true,
+              "allowMultiple": false,
+              "inverseFieldId": "f1Pip7dTifP"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tjS5uG8DQoe",
+      "sdkName": "aiGenerations",
+      "name": "AI Generations",
+      "primaryFieldId": "faW9D9EiT56",
+      "fields": [
+        {
+          "id": "faW9D9EiT56",
+          "sdkName": "prompt",
+          "definition": {
+            "name": "Prompt",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f1vNbRxkPxZ",
+          "sdkName": "user",
+          "definition": {
+            "name": "User",
+            "type": "user",
+            "template": {
+              "internalOnly": false,
+              "allowMultiple": false,
+              "deleteRowWhenUserDeleted": false
+            }
+          }
+        },
+        {
+          "id": "fjtQZHgXdtG",
+          "sdkName": "parameters",
+          "definition": {
+            "name": "Parameters",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fioAstPY1PP",
+          "sdkName": "audioUrl",
+          "definition": {
+            "name": "Audio Url",
+            "type": "url",
+            "template": {}
+          }
+        },
+        {
+          "id": "ff1doix4tEU",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "8gm4",
+                  "label": "Queued",
+                  "color": "gray"
+                },
+                {
+                  "value": "spjM",
+                  "label": "Running",
+                  "color": "yellow"
+                },
+                {
+                  "value": "ewSH",
+                  "label": "Ready",
+                  "color": "green"
+                },
+                {
+                  "value": "nnDU",
+                  "label": "Failed",
+                  "color": "red"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "t8zvc24x415",
+      "sdkName": "clips",
+      "name": "Clips",
+      "primaryFieldId": "f2gmwzFASGG",
+      "fields": [
+        {
+          "id": "f2gmwzFASGG",
+          "sdkName": "label",
+          "definition": {
+            "name": "Label",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f1Pip7dTifP",
+          "sdkName": "track",
+          "definition": {
+            "name": "Track",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t4c68qqzLRi",
+              "isInverse": false,
+              "allowMultiple": false,
+              "inverseFieldId": "f871B6zdzqa"
+            }
+          }
+        },
+        {
+          "id": "fhDKX8BuLmm",
+          "sdkName": "startBar",
+          "definition": {
+            "name": "Start Bar",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 0
+            }
+          }
+        },
+        {
+          "id": "fbtYCb7Vc9j",
+          "sdkName": "durationBars",
+          "definition": {
+            "name": "Duration Bars",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 0
+            }
+          }
+        },
+        {
+          "id": "fhXzWytbzVF",
+          "sdkName": "audioUrl",
+          "definition": {
+            "name": "Audio Url",
+            "type": "url",
+            "template": {}
+          }
+        },
+        {
+          "id": "fnfHfR34rty",
+          "sdkName": "midiData",
+          "definition": {
+            "name": "Midi Data",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fo1ReeNY5qA",
+          "sdkName": "isAiGenerated",
+          "definition": {
+            "name": "Is Ai Generated",
+            "type": "checkbox",
+            "template": {}
+          }
+        },
+        {
+          "id": "f8LUd4zck8m",
+          "sdkName": "promptUsed",
+          "definition": {
+            "name": "Prompt Used",
+            "type": "long_text",
+            "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "t6MztEpchjh",
+      "sdkName": "projects",
+      "name": "projects",
+      "primaryFieldId": "fmr5E82nJYf",
+      "fields": [
+        {
+          "id": "fmr5E82nJYf",
+          "sdkName": "name",
+          "definition": {
+            "name": "name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ffwoMcr6FFT",
+          "sdkName": "description",
+          "definition": {
+            "name": "description",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f3FjnwJtuir",
+          "sdkName": "createdAt",
+          "definition": {
+            "name": "created_at",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        },
+        {
+          "id": "fmgaQNsiF9s",
+          "sdkName": "owner",
+          "definition": {
+            "name": "owner",
+            "type": "user",
+            "template": {
+              "internalOnly": false,
+              "allowMultiple": false,
+              "deleteRowWhenUserDeleted": false
+            }
+          }
+        },
+        {
+          "id": "f1Taerv75BG",
+          "sdkName": "sources",
+          "definition": {
+            "name": "sources",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t7qNcP2Fazv",
+              "isInverse": true,
+              "allowMultiple": false,
+              "inverseFieldId": "fgPiSZ3QPSq"
+            }
+          }
+        },
+        {
+          "id": "fp8j6XBKTM7",
+          "sdkName": "messages",
+          "definition": {
+            "name": "messages",
+            "type": "linked_record",
+            "template": {
+              "tableId": "tp5UYZhw7Do",
+              "isInverse": true,
+              "allowMultiple": false,
+              "inverseFieldId": "f7stiJThDqp"
+            }
+          }
+        },
+        {
+          "id": "f4NjDHC7eD1",
+          "sdkName": "studyAssets",
+          "definition": {
+            "name": "study_assets",
+            "type": "linked_record",
+            "template": {
+              "tableId": "tuoYZ7DwaGg",
+              "isInverse": true,
+              "allowMultiple": false,
+              "inverseFieldId": "fmphBXc3DeB"
+            }
+          }
+        },
+        {
+          "id": "fmFuR6mX6YU",
+          "sdkName": "reports",
+          "definition": {
+            "name": "reports",
+            "type": "linked_record",
+            "template": {
+              "tableId": "tdS9CMZMWkX",
+              "isInverse": true,
+              "allowMultiple": false,
+              "inverseFieldId": "frmQpvFpffX"
+            }
+          }
+        },
+        {
+          "id": "ffk6fB43rTZ",
+          "sdkName": "subject",
+          "definition": {
+            "name": "subject",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fgfL2czh7s4",
+          "sdkName": "mistakeLog",
+          "definition": {
+            "name": "mistake_log",
+            "type": "linked_record",
+            "template": {
+              "tableId": "tbq6QmP4t3Q",
+              "isInverse": true,
+              "allowMultiple": false,
+              "inverseFieldId": "fjAchNu86vi"
+            }
+          }
+        },
+        {
+          "id": "f9XWSfaAenZ",
+          "sdkName": "examDate",
+          "definition": {
+            "name": "exam_date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "t7qNcP2Fazv",
+      "sdkName": "sources",
+      "name": "sources",
+      "primaryFieldId": "fkjTodTpuiz",
+      "fields": [
+        {
+          "id": "fkjTodTpuiz",
+          "sdkName": "title",
+          "definition": {
+            "name": "title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fgPiSZ3QPSq",
+          "sdkName": "projectId",
+          "definition": {
+            "name": "project_id",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t6MztEpchjh",
+              "isInverse": false,
+              "allowMultiple": false,
+              "inverseFieldId": "f1Taerv75BG"
+            }
+          }
+        },
+        {
+          "id": "f4QonrUnzy4",
+          "sdkName": "type",
+          "definition": {
+            "name": "type",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "6kSW",
+                  "label": "pdf",
+                  "color": "purple"
+                },
+                {
+                  "value": "g8bi",
+                  "label": "repo_url",
+                  "color": "orange"
+                },
+                {
+                  "value": "1DLz",
+                  "label": "markdown",
+                  "color": "blue"
+                },
+                {
+                  "value": "hAYR",
+                  "label": "doc",
+                  "color": "gray"
+                },
+                {
+                  "value": "8rJa",
+                  "label": "notes",
+                  "color": "green"
+                },
+                {
+                  "value": "gMxx",
+                  "label": "text",
+                  "color": "gray"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fnUEhwJPTra",
+          "sdkName": "rawText",
+          "definition": {
+            "name": "raw_text",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fe63n98L9hq",
+          "sdkName": "metadataJson",
+          "definition": {
+            "name": "metadata_json",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f3ZF5be2XxA",
+          "sdkName": "createdAt",
+          "definition": {
+            "name": "created_at",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        },
+        {
+          "id": "fpsNWc1KL6j",
+          "sdkName": "pageOrSectionMap",
+          "definition": {
+            "name": "page_or_section_map",
+            "type": "long_text",
+            "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "tp5UYZhw7Do",
+      "sdkName": "messages",
+      "name": "messages",
+      "primaryFieldId": "fvNdtoNZ2na",
+      "fields": [
+        {
+          "id": "fvNdtoNZ2na",
+          "sdkName": "content",
+          "definition": {
+            "name": "content",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f7stiJThDqp",
+          "sdkName": "projectId",
+          "definition": {
+            "name": "project_id",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t6MztEpchjh",
+              "isInverse": false,
+              "allowMultiple": false,
+              "inverseFieldId": "fp8j6XBKTM7"
+            }
+          }
+        },
+        {
+          "id": "f5NBiZyx3ju",
+          "sdkName": "role",
+          "definition": {
+            "name": "role",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "4rny",
+                  "label": "user",
+                  "color": "purple"
+                },
+                {
+                  "value": "fKP3",
+                  "label": "assistant",
+                  "color": "orange"
+                },
+                {
+                  "value": "gNP3",
+                  "label": "system",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fnt1v7A5UBZ",
+          "sdkName": "agentTag",
+          "definition": {
+            "name": "agent_tag",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "frwKn5x57Hg",
+          "sdkName": "reasoningStepsJson",
+          "definition": {
+            "name": "reasoning_steps_json",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f4rmZJ87gET",
+          "sdkName": "citationsJson",
+          "definition": {
+            "name": "citations_json",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fh4A6mGu1fn",
+          "sdkName": "createdAt",
+          "definition": {
+            "name": "created_at",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        },
+        {
+          "id": "f86M4k6Zmz3",
+          "sdkName": "widgetType",
+          "definition": {
+            "name": "widget_type",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ffAQV45791Z",
+          "sdkName": "widgetPayloadJson",
+          "definition": {
+            "name": "widget_payload_json",
+            "type": "long_text",
+            "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "tuoYZ7DwaGg",
+      "sdkName": "studyAssets",
+      "name": "study_assets",
+      "primaryFieldId": "fqKcJHWh9DP",
+      "fields": [
+        {
+          "id": "fqKcJHWh9DP",
+          "sdkName": "contentJson",
+          "definition": {
+            "name": "content_json",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fmphBXc3DeB",
+          "sdkName": "projectId",
+          "definition": {
+            "name": "project_id",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t6MztEpchjh",
+              "isInverse": false,
+              "allowMultiple": false,
+              "inverseFieldId": "f4NjDHC7eD1"
+            }
+          }
+        },
+        {
+          "id": "f6ge18xTbSA",
+          "sdkName": "type",
+          "definition": {
+            "name": "type",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "nuom",
+                  "label": "flashcards",
+                  "color": "purple"
+                },
+                {
+                  "value": "3xkn",
+                  "label": "quiz",
+                  "color": "orange"
+                },
+                {
+                  "value": "wRkj",
+                  "label": "mindmap",
+                  "color": "blue"
+                },
+                {
+                  "value": "6Zuq",
+                  "label": "audio_script",
+                  "color": "gray"
+                },
+                {
+                  "value": "7Ybz",
+                  "label": "brief",
+                  "color": "red"
+                },
+                {
+                  "value": "a2Ni",
+                  "label": "cornell_notes",
+                  "color": "green"
+                },
+                {
+                  "value": "vySs",
+                  "label": "cheat_sheet",
+                  "color": "blue"
+                },
+                {
+                  "value": "eJ7o",
+                  "label": "feynman_review",
+                  "color": "orange"
+                },
+                {
+                  "value": "u9XA",
+                  "label": "study_guide",
+                  "color": "green"
+                },
+                {
+                  "value": "kvpG",
+                  "label": "study_plan",
+                  "color": "tangerine"
+                },
+                {
+                  "value": "53aw",
+                  "label": "comparison_matrix",
+                  "color": "emerald"
+                },
+                {
+                  "value": "qtby",
+                  "label": "diagram",
+                  "color": "sky"
+                },
+                {
+                  "value": "qNti",
+                  "label": "slideshow",
+                  "color": "teal"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "f3DUasE2aAL",
+          "sdkName": "createdAt",
+          "definition": {
+            "name": "created_at",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        },
+        {
+          "id": "f4uSBBDbgmn",
+          "sdkName": "title",
+          "definition": {
+            "name": "title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ffdDPCDvCV5",
+          "sdkName": "masteryScore",
+          "definition": {
+            "name": "mastery_score",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tdS9CMZMWkX",
+      "sdkName": "reports",
+      "name": "reports",
+      "primaryFieldId": "f2sHKqgjw4g",
+      "fields": [
+        {
+          "id": "f2sHKqgjw4g",
+          "sdkName": "title",
+          "definition": {
+            "name": "title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "frmQpvFpffX",
+          "sdkName": "projectId",
+          "definition": {
+            "name": "project_id",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t6MztEpchjh",
+              "isInverse": false,
+              "allowMultiple": false,
+              "inverseFieldId": "fmFuR6mX6YU"
+            }
+          }
+        },
+        {
+          "id": "fmxVc1Q4QH6",
+          "sdkName": "templateType",
+          "definition": {
+            "name": "template_type",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fjkVtH9gtJq",
+          "sdkName": "markdownContent",
+          "definition": {
+            "name": "markdown_content",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fsds6brQdPE",
+          "sdkName": "createdAt",
+          "definition": {
+            "name": "created_at",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tbq6QmP4t3Q",
+      "sdkName": "mistakeLog",
+      "name": "mistake_log",
+      "primaryFieldId": "f9812ZAk1An",
+      "fields": [
+        {
+          "id": "f9812ZAk1An",
+          "sdkName": "id2",
+          "definition": {
+            "name": "id",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fjAchNu86vi",
+          "sdkName": "projectId",
+          "definition": {
+            "name": "project_id",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t6MztEpchjh",
+              "isInverse": false,
+              "allowMultiple": false,
+              "inverseFieldId": "fgfL2czh7s4"
+            }
+          }
+        },
+        {
+          "id": "fvR4SmFzh66",
+          "sdkName": "topic",
+          "definition": {
+            "name": "topic",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ftzPuE7C7wJ",
+          "sdkName": "questionText",
+          "definition": {
+            "name": "question_text",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fbAibXJYphP",
+          "sdkName": "userAnswer",
+          "definition": {
+            "name": "user_answer",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fe4Eqo9sjiu",
+          "sdkName": "correctAnswer",
+          "definition": {
+            "name": "correct_answer",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f3MK6eRzNhW",
+          "sdkName": "aiExplanation",
+          "definition": {
+            "name": "ai_explanation",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "faw6T8tkUKK",
+          "sdkName": "reviewedCount",
+          "definition": {
+            "name": "reviewed_count",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "t3LPfzMCd26",
+      "sdkName": "showcaseWorks",
+      "name": "Showcase Works",
+      "primaryFieldId": "f7rZTVLB9Ht",
+      "fields": [
+        {
+          "id": "f7rZTVLB9Ht",
+          "sdkName": "title",
+          "definition": {
+            "name": "Title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ftk3XGCF2Zs",
+          "sdkName": "description",
+          "definition": {
+            "name": "Description",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f7Bz2EQo8Ua",
+          "sdkName": "projectType",
+          "definition": {
+            "name": "Project Type",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "6NSW",
+                  "label": "Website",
+                  "color": "blue"
+                },
+                {
+                  "value": "53KW",
+                  "label": "Animation",
+                  "color": "purple"
+                },
+                {
+                  "value": "3nMe",
+                  "label": "Slides",
+                  "color": "orange"
+                },
+                {
+                  "value": "ntqX",
+                  "label": "Video",
+                  "color": "red"
+                },
+                {
+                  "value": "iNFz",
+                  "label": "Poster",
+                  "color": "pink"
+                },
+                {
+                  "value": "tPp1",
+                  "label": "Illustration",
+                  "color": "green"
+                },
+                {
+                  "value": "mwTV",
+                  "label": "3D",
+                  "color": "cyan"
+                },
+                {
+                  "value": "kH3o",
+                  "label": "Other",
+                  "color": "pink"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fuxfPLkeANp",
+          "sdkName": "projectData",
+          "definition": {
+            "name": "Project Data",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fbn8QqrzNb2",
+          "sdkName": "previewUrl",
+          "definition": {
+            "name": "Preview URL",
+            "type": "url",
+            "template": {}
+          }
+        },
+        {
+          "id": "fkTLEcCpgjq",
+          "sdkName": "creatorName",
+          "definition": {
+            "name": "Creator Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fr4t4P3VkTW",
+          "sdkName": "likes",
+          "definition": {
+            "name": "Likes",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 0
+            }
+          }
+        },
+        {
+          "id": "f54nWdu1xaj",
+          "sdkName": "likedUserIds",
+          "definition": {
+            "name": "Liked User IDs",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fjJT3RnLPoy",
+          "sdkName": "tags",
+          "definition": {
+            "name": "Tags",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f2ibYNdUZ4P",
+          "sdkName": "published",
+          "definition": {
+            "name": "Published",
+            "type": "checkbox",
+            "template": {}
+          }
+        },
+        {
+          "id": "feKEoYYeVYR",
+          "sdkName": "createdAt",
+          "definition": {
+            "name": "Created At",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

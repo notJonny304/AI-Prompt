@@ -1,0 +1,13 @@
+{
+  "id": "2metttngup",
+  "accessMode": "external",
+  "integrationSettings": {
+    "openai": { "model": "gpt-4.1" }
+  },
+  "seoSettings": {
+    "title": "",
+    "description": "",
+    "thumbnailUrl": "",
+    "faviconUrl": "https://images.fillout.com/orgid-722018/flowpublicid-2metttngup/widgetid-default/sP9EoDFNaNt3Qwp38Qvz5p/Screenshot-2026-12-20-185823.png"
+  }
+}

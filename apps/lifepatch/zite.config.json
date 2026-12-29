@@ -1,0 +1,15 @@
+{
+  "id": "knyki3ynjr",
+  "accessMode": "external",
+  "seoSettings": {
+    "title": "LifePatch",
+    "description": "",
+    "thumbnailUrl": "",
+    "faviconUrl": "https://images.fillout.com/orgid-722018/flowpublicid-knyki3ynjr/widgetid-default/2CDir6XpyCQr7c3LnUCvDF/Screenshot-2026-08-25-9.00.04-PM.png"
+  },
+  "envVars": {
+    "ZITE_ADMIN_PASSWORD": {
+      "description": "Password for the LifePatch admin panel"
+    }
+  }
+}

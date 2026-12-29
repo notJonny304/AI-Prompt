@@ -1,0 +1,17 @@
+{
+  "project": {
+    "name": "LifePatch Dashboard",
+    "basePublicIdentifier": "5bac5714488f4597"
+  },
+  "integrations": {
+    "gemini": {
+      "type": "gemini",
+      "connectionId": "svc_604297"
+    },
+    "openai": {
+      "type": "openai",
+      "connectionId": "svc_607747"
+    }
+  },
+  "runtime": "start"
+}
