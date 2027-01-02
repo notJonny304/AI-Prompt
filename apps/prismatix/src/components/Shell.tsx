@@ -15,8 +15,6 @@ const NAV = [
   { to: '/ai', label: 'AI Designer' },
   { to: '/builder', label: 'Builder' },
   { to: '/studio', label: 'Studio' },
-  { to: '/projects', label: 'Projects' },
-  { to: '/canvas', label: 'Canvas' },
   { to: '/showcase', label: 'Showcase' },
   { to: '/community', label: 'Community' },
   { to: '/tools', label: 'Tools' },

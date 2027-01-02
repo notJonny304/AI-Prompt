@@ -1,8 +1,8 @@
 import { Link, useNavigate } from '@tanstack/react-router';
 import Drive from '../components/Drive';
-import { drive, type Kind } from '../lib/drive';
+import { drive, KINDS, loadData, useDrive, type Kind, type Project } from '../lib/drive';
 import { motion } from 'framer-motion';
-import { PenTool, Presentation, Image as ImageIcon, Clapperboard, FileText, LayoutDashboard, Sparkles, ArrowRight, Palette, Type, Box, Wand2, ScanEye, Shapes, Layers, ImagePlus, SwatchBook, Brush, Bone, Images, PanelsTopLeft } from 'lucide-react';
+import { PenTool, Presentation, Image as ImageIcon, Clapperboard, FileText, LayoutDashboard, Sparkles, ArrowRight, Palette, Type, Box, Wand2, ScanEye, Shapes, Layers, ImagePlus, SwatchBook, Brush, Bone, Images, FolderOpen } from 'lucide-react';
 
 const STUDIOS = [
   { to: '/studio/whiteboard', icon: PenTool, name: 'Whiteboard', desc: 'An infinite canvas for ideas. Sticky notes, shapes, images, text and freehand drawing.', grad: 'from-cyan-400/30 to-sky-600/10', kind: 'whiteboard' as Kind | null },
@@ -35,13 +35,19 @@ const MORE = [
 
 export default function Studio() {
   const nav = useNavigate();
+  const projects = useDrive().sort((a, b) => b.updated - a.updated);
   const open = (s: (typeof STUDIOS)[number]) => nav({ href: s.kind ? `${s.to}?p=${drive.create(s.kind).id}` : s.to });
+  const openProject = (p: Project) => {
+    if (p.kind === 'tool') { const d = loadData<{ toolId?: string }>(p.id); void nav({ href: '/tools/' + (d?.toolId ?? 'interior-3d') + '?p=' + p.id }); }
+    else if (p.kind === 'animation') void nav({ href: '/tools/animator?p=' + p.id });
+    else if (p.kind === 'frame-animation') void nav({ href: '/tools/frame-animator?p=' + p.id });
+    else void nav({ href: KINDS[p.kind].path + '?p=' + p.id });
+  };
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <p className="text-xs font-semibold uppercase tracking-[.2em] text-primary">Prismatix Creative Suite</p>
       <h1 className="mt-2 text-3xl font-bold sm:text-5xl">What are you making today?</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">A connected workspace for graphics, presentations, video, documents and AI-assisted design. Start a project or open a specialist tool below. Projects save to your Prismatix Drive.</p>
-      <Link to="/canvas" className="group mt-7 flex items-center gap-4 rounded-2xl border border-primary/30 bg-primary/5 p-5 transition hover:border-primary/60 hover:bg-primary/10"><span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"><PanelsTopLeft size={23}/></span><span className="min-w-0 flex-1"><span className="block font-semibold">Universal Create Canvas</span><span className="mt-1 block text-sm text-muted-foreground">Bring projects, notes and creative ideas together in one flexible workspace.</span></span><ArrowRight className="shrink-0 text-primary transition group-hover:translate-x-1" size={18}/></Link>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         {STUDIOS.map((s, i) => (
           <motion.div key={s.to} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * .06 }}>
@@ -58,6 +64,10 @@ export default function Studio() {
       <div className="mt-6 flex flex-wrap gap-2">{MORE.map(m => (
         <Link key={m.to} to={m.to} search={m.search} className="inline-flex items-center gap-2 rounded-xl border border-border bg-card/40 px-4 py-2.5 text-sm hover:border-primary/50"><m.icon size={16} className="text-primary" /> {m.name}</Link>
       ))}</div>
+      <section className="mt-10">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-[.18em] text-primary">Continue creating</p><h2 className="mt-1 text-2xl font-bold">Your Studio projects</h2><p className="mt-1 text-sm text-muted-foreground">Jump straight back into any saved project.</p></div><span className="text-xs text-muted-foreground">{projects.length} saved</span></div>
+        {projects.length ? <div className="flex gap-2 overflow-x-auto pb-2">{projects.slice(0, 12).map(p => <button key={p.id} onClick={() => openProject(p)} className="flex min-w-[190px] max-w-[230px] items-center gap-2 rounded-xl border border-border bg-card/60 px-3 py-3 text-left transition hover:border-primary/60 hover:bg-accent"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><FolderOpen size={17}/></span><span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold">{p.name}</span><span className="block truncate text-[11px] text-muted-foreground">{KINDS[p.kind].label}</span></span><ArrowRight size={14} className="shrink-0 text-primary"/></button>)}</div> : <p className="rounded-xl border border-dashed border-border p-5 text-sm text-muted-foreground">Your saved projects will appear here for one-tap access.</p>}
+      </section>
       <section className="mt-12">
         <div className="mb-4 flex items-end justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-[.18em] text-primary">Specialist tools</p><h2 className="mt-1 text-2xl font-bold">Design toolkit</h2><p className="mt-1 text-sm text-muted-foreground">Focused tools that complement the main Studio editors.</p></div><Link to="/tools" className="shrink-0 text-sm font-medium text-primary hover:underline">All tools <ArrowRight className="ml-1 inline" size={14} /></Link></div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

@@ -59,7 +59,10 @@ function assetFor(project: Project): Asset | null {
     const image = d.thumbnail ?? d.preview ?? d.image;
     if (typeof image === 'string' && image.startsWith('data:image/')) return { project, src: image, note: 'Project preview' };
   }
-  return null;
+  const safe = (v: string) => v.replace(/[<>&"]/g, '');
+  const kindName = project.kind.replace(/-/g, ' ');
+  const card = dataUrl(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#251a4a"/><stop offset="1" stop-color="#102b3a"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><circle cx="700" cy="60" r="150" fill="#8b5cf6" opacity=".22"/><rect x="48" y="48" width="704" height="354" rx="24" fill="#fff" opacity=".06" stroke="#fff" stroke-opacity=".2"/><text x="88" y="160" fill="#c4b5fd" font-family="Arial,sans-serif" font-size="20" letter-spacing="4">PRISMATIX PROJECT</text><text x="88" y="245" fill="#fff" font-family="Arial,sans-serif" font-size="42" font-weight="700">${safe(project.name)}</text><text x="88" y="305" fill="#cbd5e1" font-family="Arial,sans-serif" font-size="24">${safe(kindName)}</text></svg>`);
+  return { project, src: card, note: 'Project card · opens the saved project from Drive' };
 }
 
 export default function DriveAssetPicker({ onSelect, label = 'Insert from Drive' }: { onSelect: (src: string, name: string) => void; label?: string }) {
