@@ -51,5 +51,9 @@ function Inner({ project, width }: { project: Project; width: number }) {
         </div>
       );
     }
+    case 'tool': {
+      const state = d.state as { thumbnail?: string } | undefined;
+      return state?.thumbnail ? <img src={state.thumbnail} alt={`Current 3D interior design for ${project.name}`} className="h-full w-full object-cover" /> : <div className="grid h-full w-full place-items-center bg-gradient-to-br from-[#171827] via-[#393052] to-[#a17b65] text-xs text-white/80">3D interior · preview loading</div>;
+    }
   }
 }

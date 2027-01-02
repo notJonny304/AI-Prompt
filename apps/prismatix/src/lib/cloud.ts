@@ -142,7 +142,9 @@ export async function join(code: string, userId: string) {
   await syncAll(userId);
   const r = await cloudJoin({ data: { code } });
   await locked(async () => { await reconcile(r.key, r.kind as CKind, r.name, r.data, r.rev); patch(s => { Object.assign(s.items[r.key], { owner: r.owner, code: r.code }); }); });
-  return r.kind === 'doc' ? `/studio/docs?p=${r.key.slice(4)}` : `${KINDS[r.kind as Kind].path}?p=${r.key}`;
+  if (r.kind === 'doc') return `/studio/docs?p=${r.key.slice(4)}`;
+  if (r.kind === 'tool') { const saved = JSON.parse(r.data || '{}') as { toolId?: string }; return `/tools/${saved.toolId || 'interior-3d'}?p=${r.key}`; }
+  return `${KINDS[r.kind as Kind].path}?p=${r.key}`;
 }
 
 /** Before signing out: save everything, then clear the synced copies from this device. */

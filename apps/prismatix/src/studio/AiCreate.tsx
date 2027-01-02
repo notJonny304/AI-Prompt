@@ -6,15 +6,15 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { aiCreate } from '../functions/aiCreate.functions';
 import { generateFreeImage } from '../lib/freeImage';
 import { buildScene, artShade, type AiPlan, type ElementChoice } from './aiBuild';
-import { OPTIONS, pickLook, type Choices, type Look } from './aiStyle';
+import { OPTIONS, pickLook, inferFontStyle, type Choices, type Look } from './aiStyle';
 import { decorateDoc, docStyle, type DocStyle } from './aiDoc';
 import { ELEMENT_CATS } from './elements';
 import type { Scene } from './types';
 
-const TONES = ['Any style', 'Bold and modern', 'Elegant and minimal', 'Playful and colorful', 'Corporate and clear', 'Cinematic and dark', 'Academic'];
+const TONES = ['Any style', 'Bold and modern', 'Elegant and minimal', 'Fancy and luxurious', 'Vintage and nostalgic', 'Editorial and fashion', 'Futuristic and sci-fi', 'Playful and colorful', 'Corporate and clear', 'Cinematic and dark', 'Academic'];
 const NOUN = { slides: 'slideshow', video: 'video', poster: 'poster', doc: 'document' };
 export type AiResult = { title: string; scenes: Scene[]; html: string; append: boolean; style?: DocStyle };
-type Props = { kind: keyof typeof NOUN; lookKey?: string; W?: number; H?: number; className?: string; onApply: (r: AiResult) => void };
+type Props = { kind: keyof typeof NOUN; lookKey?: string; W?: number; H?: number; className?: string; existingContent?: string; onApply: (r: AiResult) => void };
 
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 /** Appended pages keep the look already used in this project. */
@@ -26,13 +26,14 @@ const lookFor = (key: string | undefined, append: boolean, choices: Choices): Lo
   return look;
 };
 
-export default function AiCreate({ kind, lookKey, W = 1600, H = 900, className, onApply }: Props) {
+export default function AiCreate({ kind, lookKey, W = 1600, H = 900, className, existingContent, onApply }: Props) {
   const [open, setOpen] = useState(false);
   const [prompt, setPrompt] = useState('');
   const [tone, setTone] = useState(TONES[0]);
   const [count, setCount] = useState(kind === 'doc' ? 600 : kind === 'video' ? 6 : 8);
   const [art, setArt] = useState(false);
   const [append, setAppend] = useState(false);
+  const [editExisting, setEditExisting] = useState(!!existingContent);
   const [step, setStep] = useState('');
   const [choices, setChoices] = useState({ colors: '', fonts: '', background: '', motion: '' });
   const [elements, setElements] = useState<ElementChoice>({ amount: 'few', theme: '' });
@@ -43,11 +44,13 @@ export default function AiCreate({ kind, lookKey, W = 1600, H = 900, className, 
     setStep('Planning…');
     try {
       const style = tone === TONES[0] ? '' : tone;
-      const res = await aiCreate({ data: { kind, prompt, tone: style, count: kind === 'poster' ? 1 : count, theme: elements.theme || undefined } });
-      const chosen: Choices = { ...choices, tone: style };
+      const fontStyle = choices.fonts || inferFontStyle(prompt, style);
+      const res = await aiCreate({ data: { kind, prompt, existingContent: editExisting ? existingContent : undefined, tone: style, fontStyle, count: kind === 'poster' ? 1 : count, theme: elements.theme || undefined } });
+      const chosen: Choices = { ...choices, fonts: fontStyle, tone: style };
       const plan = JSON.parse(res.json);
       if (kind === 'doc') {
         const look = pickLook(chosen), doc = docStyle(chosen);
+        doc.font = look.fonts.body;
         onApply({ title: plan.title, html: decorateDoc(plan.html ?? '', plan.elements ?? [], look, doc, elements), scenes: [], append, style: doc });
       }
       else {
@@ -87,9 +90,14 @@ export default function AiCreate({ kind, lookKey, W = 1600, H = 900, className, 
       </button>
       <Dialog open={open} onOpenChange={o => !step && setOpen(o)}>
         <DialogContent className="max-h-[90dvh] max-w-lg overflow-y-auto">
-          <DialogHeader><DialogTitle>Generate a {NOUN[kind]}</DialogTitle><DialogDescription>Describe it, then edit anything you like.</DialogDescription></DialogHeader>
+          <DialogHeader><DialogTitle>{editExisting && existingContent ? 'Edit this ' : 'Generate a '}{NOUN[kind]}</DialogTitle><DialogDescription>{editExisting && existingContent ? 'Tell AI what to change. It will use your saved project as the starting point.' : 'Describe it, then edit anything you like.'}</DialogDescription></DialogHeader>
           <form onSubmit={run} className="space-y-3">
             <textarea value={prompt} onChange={e => setPrompt(e.target.value)} required minLength={3} rows={4} aria-label="Description" placeholder="Topic, audience, key points…" className="w-full rounded-lg border border-border bg-background p-3 text-sm" />
+            {existingContent && <label className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-xs"><input type="checkbox" checked={editExisting} onChange={e => setEditExisting(e.target.checked)} /> Use the current project as the starting point</label>}
+            <div className="flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/30 p-2">
+              <div className="min-w-0"><p className="text-xs font-medium">Find images for this theme</p><p className="text-[10px] text-muted-foreground">Search Google Images using your prompt, then insert chosen images with the image tool.</p></div>
+              <a href={`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(prompt.trim() || (kind === 'poster' ? 'poster design inspiration' : kind === 'slides' ? 'presentation visual inspiration' : 'creative visual inspiration'))}`} target="_blank" rel="noreferrer" className="shrink-0 rounded-md border border-border px-2.5 py-1.5 text-xs font-medium hover:bg-accent">Google Images ↗</a>
+            </div>
             <div className="flex flex-wrap items-center gap-2">
               <select value={tone} onChange={e => setTone(e.target.value)} className={field} aria-label="Style">{TONES.map(t => <option key={t}>{t}</option>)}</select>
               {kind !== 'poster' && <select value={count} onChange={e => setCount(+e.target.value)} className={field} aria-label="Length">

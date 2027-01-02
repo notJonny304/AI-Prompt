@@ -3,7 +3,7 @@ import { signedInFn, ZiteError } from 'zitejs/start';
 import { zite } from 'zitejs/db';
 
 const META = ['projectKey', 'owner', 'kind', 'name', 'shareCode', 'members', 'rev', 'deleted'] as const;
-const KIND = z.enum(['slides', 'poster', 'video', 'whiteboard', 'website', 'site', 'animation', 'frame-animation', 'doc']);
+const KIND = z.enum(['slides', 'poster', 'video', 'whiteboard', 'website', 'site', 'animation', 'frame-animation', 'tool', 'doc', 'canvas']);
 const KEY = z.string().min(4).max(60);
 const MAX = 1_000_000;
 type Row = { id: string; projectKey?: string; owner?: string | string[]; kind?: string; name?: string; data?: string; shareCode?: string; members?: string; rev?: string; deleted?: boolean };

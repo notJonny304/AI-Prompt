@@ -18,6 +18,7 @@ import Palette, { ICONS } from '../builder/Palette';
 import Inspector from '../builder/Inspector';
 import TextToolbar from '../builder/TextToolbar';
 import PageTabs from '../builder/PageTabs';
+import ProjectVersionHistory from '../components/ProjectVersionHistory';
 
 const DEVICES = [{ id: 'desktop', icon: Monitor, w: '100%' }, { id: 'tablet', icon: Tablet, w: '820px' }, { id: 'mobile', icon: Smartphone, w: '390px' }] as const;
 const STARTERS = ['A dark modern SaaS startup with pricing and FAQ', 'A warm cozy restaurant with gallery and booking', 'A minimal designer portfolio with gallery', 'A neon music festival with tickets', 'A playful fitness studio with pricing', 'A luxury travel company with testimonials'];
@@ -39,6 +40,8 @@ function BuilderEditor({ pkey }: { pkey: string }) {
   const [dragging, setDragging] = useState<string | null>(null);
   const [showL, setShowL] = useState(true);
   const [showR, setShowR] = useState(true);
+  const [leftWidth, setLeftWidth] = useState(256);
+  const [rightWidth, setRightWidth] = useState(320);
   const focus = !showL && !showR;
   const { upload, isUploading } = useUpload();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -128,6 +131,11 @@ function BuilderEditor({ pkey }: { pkey: string }) {
       <header className="flex flex-wrap items-center gap-2 border-b border-border px-3 py-2">
         <button onClick={() => setShowL(v => !v)} className="hidden rounded-md p-2 hover:bg-accent md:block" title={showL ? 'Hide left panel' : 'Show left panel'}>{showL ? <PanelLeftClose size={16} /> : <PanelLeftOpen size={16} />}</button>
         <input value={page.title} onChange={e => setPage(p => ({ ...p, title: e.target.value }))} className="hidden h-8 w-40 rounded-md bg-transparent px-2 text-sm hover:bg-accent focus:bg-accent focus:outline-none md:block" aria-label="Page title" />
+        <ProjectVersionHistory projectId={pkey.slice(9)} />
+        <div className="hidden items-center gap-2 xl:flex">
+          <label className="flex items-center gap-1 text-[10px] text-muted-foreground">Left <input aria-label="Left sidebar width" type="range" min={0} max={520} step={4} value={leftWidth} onChange={e => { const v=+e.target.value; setLeftWidth(v); setShowL(v>0); }} className="w-20 accent-[hsl(var(--primary))]" /><span className="w-8 text-right tabular-nums">{leftWidth}</span></label>
+          <label className="flex items-center gap-1 text-[10px] text-muted-foreground">Right <input aria-label="Right sidebar width" type="range" min={0} max={520} step={4} value={rightWidth} onChange={e => { const v=+e.target.value; setRightWidth(v); setShowR(v>0); }} className="w-20 accent-[hsl(var(--primary))]" /><span className="w-8 text-right tabular-nums">{rightWidth}</span></label>
+        </div>
         <div className="ml-auto flex flex-wrap items-center gap-1.5">
           <button onClick={() => { pending.current = null; fileRef.current?.click(); }} disabled={isUploading || preview} className="inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-sm hover:bg-accent disabled:opacity-40" title="Upload an image as a new section"><ImagePlus size={14} />{isUploading ? 'Uploading…' : 'Image'}</button>
           <button onClick={() => { setShowL(focus); setShowR(focus); }} className={cn('hidden rounded-md p-2 hover:bg-accent md:block', focus && 'text-primary')} title={focus ? 'Exit full view' : 'Full view: hide both panels'}>{focus ? <Minimize2 size={16} /> : <Maximize2 size={16} />}</button>
@@ -147,7 +155,7 @@ function BuilderEditor({ pkey }: { pkey: string }) {
       <div className="flex border-b border-border md:hidden">{(['add', 'canvas', 'edit'] as const).map(t => <button key={t} onClick={() => setMobilePanel(t)} className={cn('flex-1 py-2 text-xs capitalize', mobilePanel === t ? 'text-primary' : 'text-muted-foreground')}>{t}</button>)}</div>
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragStart={onDragStart} onDragEnd={onDragEnd} onDragCancel={() => setDragging(null)}>
         <div className="flex min-h-0 flex-1">
-          {!preview && <aside className={cn('w-full shrink-0 overflow-y-auto border-r border-border md:w-64', mobilePanel === 'add' ? 'block' : 'hidden', showL ? 'md:block' : 'md:hidden')}>{PanelLeft}</aside>}
+          {!preview && showL && leftWidth > 0 && <aside style={{ width: `min(100%, ${leftWidth}px)`, flexBasis: `min(100%, ${leftWidth}px)` }} className={cn('min-w-0 shrink-0 overflow-x-hidden overflow-y-auto border-r border-border', mobilePanel === 'add' ? 'block' : 'hidden', 'md:block')}>{PanelLeft}</aside>}
           <main className={cn('min-w-0 flex-1 overflow-y-auto bg-[hsl(var(--well))] md:block', mobilePanel === 'canvas' || preview ? 'block' : 'hidden')} onClick={e => { if (e.target === e.currentTarget) setSel(null); }}>
             <div className="mx-auto my-4 overflow-hidden rounded-xl shadow-2xl ring-1 ring-white/10 transition-all duration-500" style={{ width: DEVICES.find(d => d.id === device)!.w, maxWidth: 'calc(100% - 2rem)' }}>
               <link rel="stylesheet" href={fontsHref(page.theme)} />
@@ -165,7 +173,7 @@ function BuilderEditor({ pkey }: { pkey: string }) {
               </div>
             </div>
           </main>
-          {!preview && <aside className={cn('w-full shrink-0 overflow-y-auto border-l border-border md:w-80', mobilePanel === 'edit' ? 'block' : 'hidden', showR ? 'md:block' : 'md:hidden')}><Inspector page={page} selected={selected} setPage={setPage} updateBlock={updateBlock} /></aside>}
+          {!preview && showR && rightWidth > 0 && <aside style={{ width: `min(100%, ${rightWidth}px)`, flexBasis: `min(100%, ${rightWidth}px)` }} className={cn('min-w-0 shrink-0 overflow-x-hidden overflow-y-auto border-l border-border', mobilePanel === 'edit' ? 'block' : 'hidden', 'md:block')}><Inspector page={page} selected={selected} setPage={setPage} updateBlock={updateBlock} /></aside>}
         </div>
         <DragOverlay>{dragging?.startsWith('new:') ? <div className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-2xl">+ {BLOCK_MAP[dragging.slice(4)]?.label}</div> : null}</DragOverlay>
       </DndContext>

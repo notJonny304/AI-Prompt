@@ -5,6 +5,7 @@ import { Code } from './shared';
 import AiAnimation, { type Plan } from './AiAnimation';
 import { dataKey, drive, loadData, useProjectId } from '../../lib/drive';
 import { toast } from 'sonner';
+import ProjectVersionHistory from '../ProjectVersionHistory';
 
 type Props = { x: number; y: number; rot: number; scale: number; opacity: number; blur: number; skew: number; radius: number };
 type Key = { t: number; p: Props; ease: Ease };
@@ -112,7 +113,7 @@ export default function Animator() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card/70 p-3">
         <div><div className="text-sm font-semibold">Motion Animator</div><div className="text-xs text-muted-foreground">Autosaves to Prismatix Drive{projectId ? ` · ${projectId.slice(0, 8)}` : ''}</div></div>
-        <button onClick={() => setShowAI(v => !v)} className="inline-flex items-center gap-2 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground"><Star size={14} /> {showAI ? 'Close AI generator' : 'Generate with AI'}</button>
+        <div className="flex items-center gap-2">{projectId && <ProjectVersionHistory projectId={projectId} />}<button onClick={() => setShowAI(v => !v)} className="inline-flex items-center gap-2 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground"><Star size={14} /> {showAI ? 'Close AI generator' : 'Generate with AI'}</button></div>
       </div>
       {showAI && <div className="rounded-xl border border-primary/30 bg-card p-3"><AiAnimation onApply={applyAiPlan} /></div>}
       <div className="flex flex-wrap items-center gap-2">

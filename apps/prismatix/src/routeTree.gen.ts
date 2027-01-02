@@ -13,6 +13,9 @@ import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppAiRouteImport } from './routes/_app/ai'
 import { Route as AppBuilderRouteImport } from './routes/_app/builder'
+import { Route as AppCanvasRouteImport } from './routes/_app/canvas'
+import { Route as AppCommunityRouteImport } from './routes/_app/community'
+import { Route as AppProjectsRouteImport } from './routes/_app/projects'
 import { Route as AppShowcaseRouteImport } from './routes/_app/showcase'
 import { Route as AppSiteRouteImport } from './routes/_app/site'
 import { Route as AppTemplatesRouteImport } from './routes/_app/templates'
@@ -43,6 +46,21 @@ const AppAiRoute = AppAiRouteImport.update({
 const AppBuilderRoute = AppBuilderRouteImport.update({
   id: '/builder',
   path: '/builder',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCanvasRoute = AppCanvasRouteImport.update({
+  id: '/canvas',
+  path: '/canvas',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCommunityRoute = AppCommunityRouteImport.update({
+  id: '/community',
+  path: '/community',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProjectsRoute = AppProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
   getParentRoute: () => AppRoute,
 } as any)
 const AppShowcaseRoute = AppShowcaseRouteImport.update({
@@ -110,6 +128,9 @@ export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/ai': typeof AppAiRoute
   '/builder': typeof AppBuilderRoute
+  '/canvas': typeof AppCanvasRoute
+  '/community': typeof AppCommunityRoute
+  '/projects': typeof AppProjectsRoute
   '/showcase': typeof AppShowcaseRoute
   '/site': typeof AppSiteRoute
   '/templates': typeof AppTemplatesRoute
@@ -126,6 +147,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/ai': typeof AppAiRoute
   '/builder': typeof AppBuilderRoute
+  '/canvas': typeof AppCanvasRoute
+  '/community': typeof AppCommunityRoute
+  '/projects': typeof AppProjectsRoute
   '/showcase': typeof AppShowcaseRoute
   '/site': typeof AppSiteRoute
   '/templates': typeof AppTemplatesRoute
@@ -145,6 +169,9 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteWithChildren
   '/_app/ai': typeof AppAiRoute
   '/_app/builder': typeof AppBuilderRoute
+  '/_app/canvas': typeof AppCanvasRoute
+  '/_app/community': typeof AppCommunityRoute
+  '/_app/projects': typeof AppProjectsRoute
   '/_app/showcase': typeof AppShowcaseRoute
   '/_app/site': typeof AppSiteRoute
   '/_app/templates': typeof AppTemplatesRoute
@@ -165,6 +192,9 @@ export interface FileRouteTypes {
     | '/'
     | '/ai'
     | '/builder'
+    | '/canvas'
+    | '/community'
+    | '/projects'
     | '/showcase'
     | '/site'
     | '/templates'
@@ -181,6 +211,9 @@ export interface FileRouteTypes {
   to:
     | '/ai'
     | '/builder'
+    | '/canvas'
+    | '/community'
+    | '/projects'
     | '/showcase'
     | '/site'
     | '/templates'
@@ -199,6 +232,9 @@ export interface FileRouteTypes {
     | '/_app'
     | '/_app/ai'
     | '/_app/builder'
+    | '/_app/canvas'
+    | '/_app/community'
+    | '/_app/projects'
     | '/_app/showcase'
     | '/_app/site'
     | '/_app/templates'
@@ -247,6 +283,27 @@ declare module '@tanstack/react-router' {
       path: '/builder'
       fullPath: '/builder'
       preLoaderRoute: typeof AppBuilderRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/canvas': {
+      id: '/_app/canvas'
+      path: '/canvas'
+      fullPath: '/canvas'
+      preLoaderRoute: typeof AppCanvasRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/community': {
+      id: '/_app/community'
+      path: '/community'
+      fullPath: '/community'
+      preLoaderRoute: typeof AppCommunityRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/projects': {
+      id: '/_app/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof AppProjectsRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/showcase': {
@@ -339,6 +396,9 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppAiRoute: typeof AppAiRoute
   AppBuilderRoute: typeof AppBuilderRoute
+  AppCanvasRoute: typeof AppCanvasRoute
+  AppCommunityRoute: typeof AppCommunityRoute
+  AppProjectsRoute: typeof AppProjectsRoute
   AppShowcaseRoute: typeof AppShowcaseRoute
   AppSiteRoute: typeof AppSiteRoute
   AppTemplatesRoute: typeof AppTemplatesRoute
@@ -356,6 +416,9 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppAiRoute: AppAiRoute,
   AppBuilderRoute: AppBuilderRoute,
+  AppCanvasRoute: AppCanvasRoute,
+  AppCommunityRoute: AppCommunityRoute,
+  AppProjectsRoute: AppProjectsRoute,
   AppShowcaseRoute: AppShowcaseRoute,
   AppSiteRoute: AppSiteRoute,
   AppTemplatesRoute: AppTemplatesRoute,

@@ -1,7 +1,7 @@
 import { z } from 'zod/v3';
-import { publicFn } from 'zitejs/start';
+import { publicFn, ZiteError } from 'zitejs/start';
 import { integrations } from 'zitejs/integrations';
-
+import { GoogleGenerativeAI } from '@google/generative-ai';
 
 const SYSTEM = `You are Prismatix Studio, an elite product designer, UX strategist, accessibility specialist and senior front-end engineer.
 Return ONLY one complete, valid, self-contained HTML5 document. No markdown fences or commentary.
@@ -22,34 +22,9 @@ TECHNICAL:
 - Use realistic content. Never invent customer logos, testimonials, certifications, statistics or guarantees; label sample content clearly.
 - Ensure balanced tags, valid CSS/JS and complete document, not fragments.`;
 
-async function generate(accessToken: string, userPrompt: string) {
-  const response = await fetch('https://api.openai.com/v1/chat/completions', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      model: 'gpt-4.1',
-      temperature: 0.82,
-      max_tokens: 16000,
-      messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: userPrompt }],
-    }),
-  });
-  if (!response.ok) {
-    const detail = await response.text();
-    throw new Error(`OpenAI website generation failed (${response.status}): ${detail.slice(0, 500)}`);
-  }
-  const payload = await response.json() as { choices?: Array<{ message?: { content?: string } }> };
-  const raw = payload.choices?.[0]?.message?.content?.trim() || '';
-  const html = raw.replace(/^```(?:html)?\s*/i, '').replace(/\s*```$/, '').trim();
-  const lower = html.toLowerCase();
-  if (!lower.startsWith('<!doctype html') || !lower.includes('<html') || !lower.includes('<body') || !lower.includes('</html>')) {
-    throw new Error('The AI response was incomplete. Please retry; your existing design is unchanged.');
-  }
-  return html;
-}
-
 export const aiGenerateSite = publicFn({
   method: 'POST',
-  description: 'Builds or edits a complete, responsive website with automatic model fallback and validation',
+  description: 'Builds or edits a complete, responsive website with Gemini',
 })
 .validator(z.object({
   prompt: z.string().min(3).max(5000),
@@ -57,17 +32,37 @@ export const aiGenerateSite = publicFn({
 }))
 .handler(async ({ data }) => {
   const prompt = data.prompt.trim();
-  if (prompt.length < 3) throw new Error('Describe the website or change first.');
-  const { accessToken } = await integrations.get('openai');
-  const userPrompt = data.currentHtml
-    ? `CURRENT WEBSITE HTML (preserve working features, content and identity unless asked to change them):
+  if (prompt.length < 3) throw new ZiteError('BAD_REQUEST', 'Describe the website or change first.');
+
+  try {
+    // Use the workspace's existing Gemini connection so website generation
+    // does not depend on the exhausted OpenAI API balance.
+    const { accessToken } = await integrations.get('gemini');
+    const model = new GoogleGenerativeAI(accessToken).getGenerativeModel({
+      model: 'gemini-3.5-flash-lite',
+      generationConfig: { temperature: 0.82, maxOutputTokens: 16000 },
+      systemInstruction: SYSTEM,
+    });
+    const userPrompt = data.currentHtml
+      ? `CURRENT WEBSITE HTML (preserve working features, content and identity unless asked to change them):
 \n${data.currentHtml.slice(0, 80000)}
 \nUSER CHANGE REQUEST:
 ${prompt}
 Return the entire updated HTML document. Do not omit unchanged sections.`
-    : `WEBSITE BRIEF:
+      : `WEBSITE BRIEF:
 ${prompt}
 Create the complete website now. Make sensible design and content decisions wherever the brief is open-ended.`;
-  const html = await generate(accessToken, userPrompt);
-  return { html };
+    const result = await model.generateContent(userPrompt);
+    const raw = result.response.text().trim();
+    const html = raw.replace(/^```(?:html)?\s*/i, '').replace(/\s*```$/, '').trim();
+    const lower = html.toLowerCase();
+    if (!lower.startsWith('<!doctype html') || !lower.includes('<html') || !lower.includes('<body') || !lower.includes('</html>')) {
+      throw new ZiteError('BAD_REQUEST', 'The AI returned an incomplete website. Please retry; your existing design is unchanged.');
+    }
+    return { html };
+  } catch (error) {
+    if (error instanceof ZiteError) throw error;
+    console.error('Gemini website generation failed:', error);
+    throw new ZiteError('INTERNAL_ERROR', 'Website generation is temporarily unavailable. Please try again in a moment. Your existing design is unchanged.');
+  }
 });

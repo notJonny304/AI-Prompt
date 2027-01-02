@@ -59,7 +59,7 @@ export const aiGenerateAnimation = publicFn({
   description: 'Creates an original, bespoke motion-graphics animation plan with OpenAI',
 })
 .validator(z.object({
-  prompt: z.string().min(3).max(2400),
+  prompt: z.string().min(3).max(2400), existingPlan: z.string().max(20000).optional(),
   style: z.string().max(60), mood: z.string().max(60), palette: z.string().max(80),
   complexity: z.number().int().min(5).max(18), motion: z.string().max(60),
   aspect: z.string().max(12), duration: z.number().min(3).max(30),
@@ -79,6 +79,7 @@ Use 5 to ${data.complexity} objects. Coordinates are normalized 0..1. Choose col
     `Motion character: ${data.motion}. Canvas: ${data.aspect}. Intended duration: ${data.duration} seconds.`,
     `Object count target: ${data.complexity}.`,
     `Unique variation key: ${nonce}. This must produce a different art direction and arrangement from previous generations, not a preset.`,
+    ...(data.existingPlan ? [`Existing animation to revise: ${data.existingPlan.slice(0, 19000)}. Preserve the parts not contradicted by the requested changes; revise this composition instead of ignoring it.`] : []),
   ].join('\n');
   const response = await fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'gpt-4.1', temperature: 1.25, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: systemInstruction }, { role: 'user', content: prompt }] }) });
   if (!response.ok) throw new ZiteError(`OpenAI animation generation failed (${response.status}). Please retry.`, 'INTERNAL_ERROR');

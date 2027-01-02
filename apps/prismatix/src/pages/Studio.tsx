@@ -2,7 +2,7 @@ import { Link, useNavigate } from '@tanstack/react-router';
 import Drive from '../components/Drive';
 import { drive, type Kind } from '../lib/drive';
 import { motion } from 'framer-motion';
-import { PenTool, Presentation, Image as ImageIcon, Clapperboard, FileText, LayoutDashboard, Sparkles, ArrowRight, Palette, Type, Box, Wand2, ScanEye, Shapes, Layers, ImagePlus, SwatchBook, Brush, Bone, Images } from 'lucide-react';
+import { PenTool, Presentation, Image as ImageIcon, Clapperboard, FileText, LayoutDashboard, Sparkles, ArrowRight, Palette, Type, Box, Wand2, ScanEye, Shapes, Layers, ImagePlus, SwatchBook, Brush, Bone, Images, PanelsTopLeft } from 'lucide-react';
 
 const STUDIOS = [
   { to: '/studio/whiteboard', icon: PenTool, name: 'Whiteboard', desc: 'An infinite canvas for ideas. Sticky notes, shapes, images, text and freehand drawing.', grad: 'from-cyan-400/30 to-sky-600/10', kind: 'whiteboard' as Kind | null },
@@ -41,6 +41,7 @@ export default function Studio() {
       <p className="text-xs font-semibold uppercase tracking-[.2em] text-primary">Prismatix Creative Suite</p>
       <h1 className="mt-2 text-3xl font-bold sm:text-5xl">What are you making today?</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">A connected workspace for graphics, presentations, video, documents and AI-assisted design. Start a project or open a specialist tool below. Projects save to your Prismatix Drive.</p>
+      <Link to="/canvas" className="group mt-7 flex items-center gap-4 rounded-2xl border border-primary/30 bg-primary/5 p-5 transition hover:border-primary/60 hover:bg-primary/10"><span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary"><PanelsTopLeft size={23}/></span><span className="min-w-0 flex-1"><span className="block font-semibold">Universal Create Canvas</span><span className="mt-1 block text-sm text-muted-foreground">Bring projects, notes and creative ideas together in one flexible workspace.</span></span><ArrowRight className="shrink-0 text-primary transition group-hover:translate-x-1" size={18}/></Link>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         {STUDIOS.map((s, i) => (
           <motion.div key={s.to} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * .06 }}>

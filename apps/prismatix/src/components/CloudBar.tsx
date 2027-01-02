@@ -8,7 +8,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { CLOUD_EVT, clearDevice, join, setSharing, state, syncAll, syncOne } from '../lib/cloud';
 
 const pill = 'inline-flex h-9 items-center gap-1.5 rounded-full border border-border/60 bg-card/50 px-3 text-xs backdrop-blur transition hover:border-primary/50';
-const EDITORS = /^\/(studio\/(slides|poster|video|whiteboard|docs)|builder|tools\/animator)/;
+const EDITORS = /^\/(studio\/(slides|poster|video|whiteboard|docs)|builder|canvas|tools\/animator)/;
 const msg = (e: unknown) => (e instanceof Error ? e.message : 'Something went wrong');
 
 export default function CloudBar() {
@@ -99,7 +99,7 @@ export default function CloudBar() {
       <button onClick={() => setOpen(true)} className={pill} title="Share or join a project">
         {live ? <Users size={14} className="text-primary" /> : <Share2 size={14} />}<span className="hidden sm:inline">{live ? 'Live' : 'Share'}</span>
       </button>
-      {!user ? <button onClick={() => loginWithRedirect()} className={pill}><LogIn size={14} /> Sign in</button> : (
+      {!user ? <button onClick={() => loginWithRedirect()} className={pill} title="Sign in to sync your projects across devices" aria-label="Sign in to sync projects"><LogIn size={14} /> Sign in to sync</button> : (
         <DropdownMenu>
           <DropdownMenuTrigger className={pill} aria-label="Account">
             {status === 'busy' ? <Loader2 size={14} className="animate-spin" /> : status === 'error' ? <CloudOff size={14} className="text-destructive" /> : <Cloud size={14} className="text-primary" />}
@@ -116,7 +116,7 @@ export default function CloudBar() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader><DialogTitle>Work together</DialogTitle><DialogDescription>Share a code so others can edit with you, or enter one you were sent.</DialogDescription></DialogHeader>
-          {!user ? <button onClick={() => loginWithRedirect()} className="rounded-lg bg-primary py-2 text-sm font-semibold text-primary-foreground">Sign in to share projects</button>
+          {!user ? <div className="space-y-2"><p className="text-sm text-muted-foreground">Your projects are saved on this device without an account. Sign in to sync them across your devices and unlock project sharing.</p><button onClick={() => loginWithRedirect()} className="w-full rounded-lg bg-primary py-2 text-sm font-semibold text-primary-foreground">Sign in to sync and share</button></div>
             : !key ? <p className="text-sm text-muted-foreground">Open a project to get its invite code.</p>
             : meta?.code ? (
               <div className="space-y-2 text-center">

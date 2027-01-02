@@ -18,7 +18,7 @@ const FORMATS = ['a magazine feature with pull quotes', 'a question-and-answer p
 const any = (a: string[]) => a[Math.floor(Math.random() * a.length)];
 
 export const aiCreate = publicFn({ method: 'POST', description: 'Plans slideshows, videos, posters and documents with Gemini' })
-  .validator(z.object({ kind: z.enum(['slides', 'video', 'poster', 'doc']), prompt: z.string().max(4000), count: z.number().int().min(1).max(2000), tone: z.string().max(40), theme: z.string().max(40).optional() }))
+  .validator(z.object({ kind: z.enum(['slides', 'video', 'poster', 'doc']), prompt: z.string().max(4000), existingContent: z.string().max(50000).optional(), count: z.number().int().min(1).max(2000), tone: z.string().max(40), fontStyle: z.string().max(40).optional(), theme: z.string().max(40).optional() }))
   .handler(async ({ data }) => {
     if (data.prompt.trim().length < 3) throw new ZiteError('BAD_REQUEST', 'Describe what you want first.');
     const count = data.kind === 'doc' ? data.count : Math.min(data.count, 14);
@@ -27,10 +27,11 @@ export const aiCreate = publicFn({ method: 'POST', description: 'Plans slideshow
     const model = new GoogleGenerativeAI(accessToken).getGenerativeModel({
       model: 'gemini-3.5-flash-lite',
       generationConfig: { responseMimeType: 'application/json', temperature: 1.3 },
-      systemInstruction: `You are an inventive designer and writer who never falls back on a template. ${RULES[data.kind](count)}\nElement list: ${ids.join(', ')}`,
+      systemInstruction: `You are an inventive designer and writer who never falls back on a template. ${RULES[data.kind](count)}\nTypography art direction: ${data.fontStyle || 'infer from the brief'}. Treat font styles as visual design categories: fancy/luxury/elegant = refined high-contrast serifs or graceful scripts (Playfair Display, Cormorant Garamond, Bodoni Moda, DM Serif Display, or tasteful calligraphy); vintage/retro = nostalgic display serifs and characterful rounded/slab styles; editorial/fashion = high-contrast magazine serif paired with a restrained sans; playful = rounded friendly display or handwritten; bold = condensed heavy display; futuristic/tech = geometric techno or monospaced. Use the requested category consistently, with a complementary highly readable body font. Never interpret 'fancy' as merely bold or generic sans-serif.\nElement list: ${ids.join(', ')}`, 
     });
     const approach = data.kind === 'doc' ? `Write it as ${any(FORMATS)}, unless the brief asks for another format.` : data.kind === 'poster' ? 'Find an unexpected, specific headline.' : `${any(ANGLES)} Follow the brief if it asks for a different structure.`;
-    const res = await model.generateContent(`${data.tone ? `Tone: ${data.tone}\n` : ''}Approach: ${approach}\nBrief: ${data.prompt}`);
+    const editContext = data.existingContent ? '\nEXISTING PROJECT TO EDIT (source of truth; preserve useful content and identity, apply the requested changes rather than starting unrelated work):\n' + data.existingContent.slice(0, 48000) + '\n' : ''; 
+    const res = await model.generateContent(`${data.tone ? `Tone: ${data.tone}\n` : ''}Approach: ${approach}\nBrief: ${data.prompt}${editContext}`);
     try {
       return { json: JSON.stringify(JSON.parse(res.response.text().replace(/^```(?:json)?\s*|\s*```$/g, ''))) };
     } catch {

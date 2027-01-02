@@ -1,19 +1,17 @@
 import { useState, useMemo } from 'react';
+import { FONTS as STUDIO_FONTS, FONTS_HREFS } from '../../studio/types';
 
-const FONTS = [
-  'Plus Jakarta Sans', 'Inter', 'Roboto', 'Open Sans', 'Montserrat', 'Lato', 'Poppins', 'Raleway',
-  'Playfair Display', 'Merriweather', 'Lora', 'Crimson Text', 'Source Serif Pro', 'Libre Baskerville',
-  'JetBrains Mono', 'Fira Code', 'Source Code Pro', 'IBM Plex Mono', 'Space Mono', 'Inconsolata',
-  'Orbitron', 'Audiowide', 'Rajdhani', 'Exo 2', 'Titillium Web', 'Oswald', 'Bebas Neue',
-  'Dancing Script', 'Pacifico', 'Caveat', 'Satisfy', 'Great Vibes',
-];
-
+const FONTS = [...new Set(STUDIO_FONTS)];
+const SERIF = /serif|garamond|bodoni|baskerville|gloock|prata|cinzel|newsreader|literata|alegreya|vollkorn|cardo|yeseva|bitter|arvo|rokkitt|tinos|maitree|instrument serif/i;
+const MONO = /mono|code|inconsolata|sono/i;
+const SCRIPT = /script|cursive|hand|caveat|kalam|pacifico|lobster|marker|amatic|zeyada|rock salt|indie flower/i;
+const DISPLAY = /display|anton|bebas|oswald|orbitron|bungee|teko|unbounded|fascinate|fugaz|monoton|russo|alfa slab|passion one|bowlby|lilita|climate crisis|oi|ultra|vast shadow|tilt prism|racing sans|black ops|press start|audiowide|michroma|rajdhani|chakra petch|dela gothic|yatra one|shrikhand|titan one/i;
 const CATEGORIES: Record<string, string[]> = {
-  'Sans-Serif': ['Plus Jakarta Sans', 'Inter', 'Roboto', 'Open Sans', 'Montserrat', 'Lato', 'Poppins', 'Raleway'],
-  'Serif': ['Playfair Display', 'Merriweather', 'Lora', 'Crimson Text', 'Source Serif Pro', 'Libre Baskerville'],
-  'Monospace': ['JetBrains Mono', 'Fira Code', 'Source Code Pro', 'IBM Plex Mono', 'Space Mono', 'Inconsolata'],
-  'Display': ['Orbitron', 'Audiowide', 'Rajdhani', 'Exo 2', 'Titillium Web', 'Oswald', 'Bebas Neue'],
-  'Handwriting': ['Dancing Script', 'Pacifico', 'Caveat', 'Satisfy', 'Great Vibes'],
+  'Sans-Serif': FONTS.filter(f => !SERIF.test(f) && !MONO.test(f) && !SCRIPT.test(f) && !DISPLAY.test(f)),
+  'Serif': FONTS.filter(f => SERIF.test(f)),
+  'Monospace': FONTS.filter(f => MONO.test(f)),
+  'Display': FONTS.filter(f => DISPLAY.test(f)),
+  'Handwriting': FONTS.filter(f => SCRIPT.test(f)),
 };
 
 export default function FontPreview() {
@@ -40,6 +38,7 @@ export default function FontPreview() {
 
   return (
     <div className="space-y-5">
+      {FONTS_HREFS.map(href => <link key={href} rel="stylesheet" href={href} />) }
       <div>
         <label className="text-xs text-muted-foreground mb-1 block">Preview Text</label>
         <input value={text} onChange={e => setText(e.target.value)} className="tool-input" placeholder="Type preview text…" />

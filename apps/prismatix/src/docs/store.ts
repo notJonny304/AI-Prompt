@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { merge3 } from '../lib/merge';
+import { FONTS } from '../studio/types';
 
 export type Doc = { id: string; title: string; html: string; updated: number; paper: Paper; width: Width; font: string; starred?: boolean };
 export type Paper = 'paper' | 'sepia' | 'night' | 'grid' | 'blueprint';
@@ -15,7 +16,8 @@ export const PAPERS: Record<Paper, { label: string; bg: string; fg: string; extr
   blueprint: { label: 'Blueprint', bg: '#0f2a4a', fg: '#dbeafe', extra: 'linear-gradient(#ffffff14 1px, transparent 1px), linear-gradient(90deg, #ffffff14 1px, transparent 1px)' },
 };
 export const WIDTHS: Record<Width, number> = { narrow: 640, normal: 816, wide: 1040, full: 1600 };
-export const DOC_FONTS = ['Geist', 'Inter', 'Georgia', 'Merriweather', 'Lora', 'Playfair Display', 'IBM Plex Mono', 'Comic Neue'];
+// Documents use the same complete font catalog as slides, posters, video and whiteboards.
+export const DOC_FONTS = FONTS;
 
 export const TEMPLATES: Record<string, { title: string; html: string }> = {
   Blank: { title: 'Untitled document', html: '' },
@@ -43,7 +45,7 @@ export function useDocs() {
         const cur = ds.find(x => x.id === d.id);
         if (!cur) return [d.next!, ...ds];
         const merged = merge3(d.prev ?? cur, cur, d.next) as Doc;
-        return ds.map(x => (x.id === d.id ? { ...merged, font: DOC_FONTS.includes(merged.font) ? merged.font : 'Geist' } : x));
+        return ds.map(x => (x.id === d.id ? { ...merged, font: (DOC_FONTS as readonly string[]).includes(merged.font) ? merged.font : 'Geist' } : x));
       });
     };
     addEventListener('pmx-remote-doc', on); return () => removeEventListener('pmx-remote-doc', on);

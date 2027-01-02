@@ -7,16 +7,16 @@ import { cn } from '@project/components/lib/utils';
 import { markRemoved } from '../lib/cloud';
 import { TEMPLATES, newDoc, type Doc } from './store';
 
-type Props = { docs: Doc[]; setDocs: React.Dispatch<React.SetStateAction<Doc[]>>; active: string; open: (id: string) => void; onClose: () => void };
+type Props = { docs: Doc[]; setDocs: React.Dispatch<React.SetStateAction<Doc[]>>; active: string; open: (id: string) => void; onClose: () => void; width?: number };
 
-export default function DocList({ docs, setDocs, active, open, onClose }: Props) {
+export default function DocList({ docs, setDocs, active, open, onClose, width = 256 }: Props) {
   const [q, setQ] = useState('');
   const [del, setDel] = useState<Doc | null>(null);
   const list = docs.filter(d => d.title.toLowerCase().includes(q.toLowerCase()) || d.html.toLowerCase().includes(q.toLowerCase()))
     .sort((a, b) => Number(!!b.starred) - Number(!!a.starred) || b.updated - a.updated);
   const create = (t: string) => { const d = newDoc(t); setDocs(ds => [d, ...ds]); open(d.id); };
   return (
-    <aside className="absolute inset-y-0 left-0 z-20 flex w-64 shrink-0 flex-col border-r border-border bg-card md:relative md:bg-card/40">
+    <aside style={{ width: `min(100%, ${width}px)`, flexBasis: `min(100%, ${width}px)` }} className="absolute inset-y-0 left-0 z-20 flex min-w-0 shrink-0 flex-col overflow-x-hidden border-r border-border bg-card md:relative md:bg-card/40">
       <div className="flex items-center gap-1.5 p-2">
         <DropdownMenu><DropdownMenuTrigger className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg bg-primary text-xs font-medium text-primary-foreground"><Plus size={14} /> New document</DropdownMenuTrigger>
           <DropdownMenuContent>{Object.keys(TEMPLATES).map(t => <DropdownMenuItem key={t} onClick={() => create(t)}>{t}</DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu>

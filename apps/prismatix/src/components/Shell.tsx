@@ -6,6 +6,7 @@ import { cn } from '@project/components/lib/utils';
 import Logo from './Logo';
 import CloudBar from './CloudBar';
 import Crosshair from './Crosshair';
+import PrismatixAssistant from './PrismatixAssistant';
 
 export const LIFEPATCH_URL = 'https://lifepatch.zite.so';
 
@@ -14,7 +15,10 @@ const NAV = [
   { to: '/ai', label: 'AI Designer' },
   { to: '/builder', label: 'Builder' },
   { to: '/studio', label: 'Studio' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/canvas', label: 'Canvas' },
   { to: '/showcase', label: 'Showcase' },
+  { to: '/community', label: 'Community' },
   { to: '/tools', label: 'Tools' },
 ] as const;
 
@@ -77,6 +81,7 @@ export default function Shell() {
     <div className="relative min-h-screen bg-background text-foreground">
       <Background />
       <Crosshair />
+      <PrismatixAssistant />
       {!focus && <motion.header initial={{ y: -30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .6, ease: [.2, .8, .2, 1] }}
         className={cn('sticky top-0 z-40 transition-all duration-500', scrolled ? 'border-b border-border/60 bg-background/70 backdrop-blur-xl' : 'border-b border-transparent')}>
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 lg:gap-4">

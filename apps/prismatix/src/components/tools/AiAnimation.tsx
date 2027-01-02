@@ -140,7 +140,7 @@ export default function AiAnimation({ onApply }: AiAnimationProps = {}) {
   const generate = async () => {
     setBusy(true);
     try {
-      const r = await aiGenerateAnimation({ data: { prompt, style, mood, palette, complexity, motion, aspect, duration, seed: `${Date.now()}-${Math.random().toString(36).slice(2)}` } });
+      const r = await aiGenerateAnimation({ data: { prompt, existingPlan: plan ? JSON.stringify(plan) : undefined, style, mood, palette, complexity, motion, aspect, duration, seed: `${Date.now()}-${Math.random().toString(36).slice(2)}` } });
       setPlan(r.plan as Plan); setElapsed(0); start.current = 0; setPlaying(true);
       toast.success('A new original animation is ready.');
     } catch (e) { toast.error(e instanceof Error ? e.message : 'Animation generation failed.'); }
@@ -192,7 +192,7 @@ export default function AiAnimation({ onApply }: AiAnimationProps = {}) {
           <label className="text-xs text-muted-foreground">Canvas <select value={aspect} onChange={e => setAspect(e.target.value)} className="ml-2 rounded-lg border border-border bg-background px-2 py-1.5 text-foreground"><option>16:9</option><option>9:16</option><option>1:1</option><option>4:3</option></select></label>
           <label className="text-xs text-muted-foreground">Length <select value={duration} onChange={e => setDuration(+e.target.value)} className="ml-2 rounded-lg border border-border bg-background px-2 py-1.5 text-foreground">{[5,8,10,12,15,20,30].map(v => <option key={v} value={v}>{v}s</option>)}</select></label>
           <label className="text-xs text-muted-foreground">Elements <select value={complexity} onChange={e => setComplexity(+e.target.value)} className="ml-2 rounded-lg border border-border bg-background px-2 py-1.5 text-foreground">{[5,7,10,12,15,18].map(v => <option key={v} value={v}>{v}</option>)}</select></label>
-          <button disabled={busy || prompt.trim().length < 3} onClick={generate} className="ml-auto inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground disabled:opacity-50">{busy ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}{busy ? 'Inventing your animation…' : plan ? 'Generate a new variation' : 'Generate animation'}</button>
+          <button disabled={busy || prompt.trim().length < 3} onClick={generate} className="ml-auto inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground disabled:opacity-50">{busy ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}{busy ? 'Inventing your animation…' : plan ? 'Refine current animation' : 'Generate animation'}</button>
         </div>
       </div>
 

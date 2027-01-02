@@ -9,6 +9,7 @@
     "typecheck": "zitejs check"
   },
   "dependencies": {
+    "ably": "^2.30.0",
     "dompurify": "^3.5.2",
     "node-diff3": "^4.0.0"
   }

@@ -7,6 +7,9 @@ declare namespace NodeJS {
     ZITE_APP_URL: string;
     /** gemini access token (gemini) */
     ZITE_GEMINI_ACCESS_TOKEN: string;
+    /** openai access token (openai) */
+    ZITE_OPENAI_ACCESS_TOKEN: string;
+    ZITE_ABLYAPIKEY: string;
     [key: string]: string | undefined;
   }
 }

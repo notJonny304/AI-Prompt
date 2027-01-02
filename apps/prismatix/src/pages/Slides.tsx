@@ -18,6 +18,7 @@ import { grad, makeEl, makeScene, solid, uid, type Ease, type Fill, type Scene, 
 import { sceneLen } from '../studio/anim';
 import { DECK_TEMPLATES } from '../studio/templates';
 import TemplateGallery from '../studio/TemplateGallery';
+import DriveAssetPicker from '../studio/DriveAssetPicker';
 
 type Doc = { title: string; wide: boolean; slides: Scene[]; active: number };
 const THEMES: { name: string; bg: Fill; fg: string; accent: string }[] = [
@@ -100,9 +101,10 @@ function SlidesEditor({ pkey }: { pkey: string }) {
   );
 
   return (
-    <StudioFrame title={h.state.title} onTitle={title => h.live(d => ({ ...d, title }))} {...h}
+    <StudioFrame title={h.state.title} onTitle={title => h.live(d => ({ ...d, title }))} projectId={pkey.slice(9)} {...h}
       actions={<>
-        <AiCreate kind="slides" lookKey={pkey} W={W} H={H} onApply={r => { h.set(d => ({ ...d, title: r.append ? d.title : r.title, slides: r.append ? [...d.slides, ...r.scenes] : r.scenes, active: r.append ? d.slides.length : 0 })); setSel(null); }} />
+        <DriveAssetPicker label="Insert from Drive" onSelect={(src, name) => { const el = makeEl('image', { x: W * .2, y: H * .18 }, { w: W * .6, h: H * .64, src, elName: name, anim: 'fade', delay: 0, dur: .8, radius: 12, shadow: 12 }); ops.set(s => ({ ...s, els: [...s.els, el] })); setSel(el.id); }} />
+        <AiCreate kind="slides" lookKey={pkey} W={W} H={H} existingContent={JSON.stringify(h.state).slice(0, 48000)} onApply={r => { h.set(d => ({ ...d, title: r.append ? d.title : r.title, slides: r.append ? [...d.slides, ...r.scenes] : r.scenes, active: r.append ? d.slides.length : 0 })); setSel(null); }} />
         <TemplateGallery btnClass={actBtn} W={W} H={H} label="Deck templates" items={deckItems} onPick={i => { const d0 = DECK_TEMPLATES[i]; h.set(d => ({ ...d, title: d0.name, slides: d0.slides(W, H), active: 0 })); setSel(null); }} />
         <DropdownMenu><DropdownMenuTrigger className={actBtn}><Palette size={14} /> Theme</DropdownMenuTrigger>
           <DropdownMenuContent align="end">{THEMES.map(t => <DropdownMenuItem key={t.name} onClick={() => applyTheme(t)}><span className="mr-2 h-4 w-6 rounded ring-1 ring-white/20" style={{ background: t.bg.kind === 'solid' ? t.bg.a : `linear-gradient(135deg, ${t.bg.a}, ${t.bg.b})` }} />{t.name}</DropdownMenuItem>)}

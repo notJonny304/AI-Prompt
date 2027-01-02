@@ -55,10 +55,36 @@ export type Transition = (typeof TRANSITIONS)[number];
 
 export type Scene = { id: string; bg: Fill; bgImg: string; els: El[]; dur: number; transition: Transition; trDur?: number; trEase?: Ease; shade: Shade; notes: string };
 
-export const FONTS = ['Plus Jakarta Sans', 'Inter', 'Space Grotesk', 'Playfair Display', 'Fraunces', 'Bebas Neue', 'Anton', 'Pacifico', 'Caveat', 'JetBrains Mono', 'Outfit', 'Righteous',
-  'DM Serif Display', 'Abril Fatface', 'Cormorant Garamond', 'Lora', 'Syne', 'Sora', 'Josefin Sans', 'Nunito', 'Orbitron', 'Archivo Black', 'Lobster', 'Permanent Marker'];
-const SINGLE_WEIGHT = ['Bebas Neue', 'Anton', 'Pacifico', 'Righteous', 'DM Serif Display', 'Abril Fatface', 'Archivo Black', 'Lobster', 'Permanent Marker'];
-export const FONTS_HREF = `https://fonts.googleapis.com/css2?${FONTS.map(f => `family=${f.replace(/ /g, '+')}${SINGLE_WEIGHT.includes(f) ? '' : ':wght@400;700'}`).join('&')}&display=swap`;
+export const FONTS = [
+  // Core modern sans
+  'Inter', 'Geist', 'Plus Jakarta Sans', 'Space Grotesk', 'Outfit', 'Sora', 'Manrope', 'DM Sans', 'Montserrat', 'Poppins',
+  'Roboto', 'Open Sans', 'Lato', 'Work Sans', 'Figtree', 'Urbanist', 'Karla', 'Rubik', 'Barlow', 'Archivo', 'Fira Sans',
+  'Source Sans 3', 'IBM Plex Sans', 'Nunito Sans', 'Mulish', 'Raleway', 'Jost', 'Lexend', 'Instrument Sans', 'Onest',
+  // Distinct serif families
+  'Playfair Display', 'Fraunces', 'DM Serif Display', 'Cormorant Garamond', 'Lora', 'Merriweather', 'Roboto Slab',
+  'Source Serif 4', 'IBM Plex Serif', 'Libre Baskerville', 'Crimson Text', 'Bodoni Moda', 'Bitter', 'Spectral',
+  'Cardo', 'EB Garamond', 'Gloock', 'Young Serif', 'DM Serif Text', 'Newsreader', 'Literata', 'Alegreya', 'Vollkorn',
+  'Prata', 'Cinzel', 'Instrument Serif', 'Brygada 1918', 'Zilla Slab', 'Arvo', 'Bree Serif', 'Rokkitt',
+  // Strong display and condensed
+  'Bebas Neue', 'Anton', 'Oswald', 'Righteous', 'Abril Fatface', 'Syne', 'Orbitron', 'Archivo Black', 'Bungee',
+  'Black Ops One', 'Russo One', 'Teko', 'Exo 2', 'Rajdhani', 'Audiowide', 'Chakra Petch', 'Michroma',
+  'Press Start 2P', 'Unbounded', 'League Spartan', 'Fjalla One', 'Alfa Slab One', 'Passion One', 'Bowlby One SC',
+  'Lilita One', 'Fredoka', 'Baloo 2', 'Concert One', 'Climate Crisis', 'Monoton', 'Shrikhand', 'Titan One',
+  // Handwriting and script
+  'Pacifico', 'Caveat', 'Lobster', 'Permanent Marker', 'Satisfy', 'Great Vibes', 'Dancing Script', 'Allura',
+  'Sacramento', 'Patrick Hand', 'Kalam', 'Amatic SC', 'Shadows Into Light', 'Indie Flower', 'Rock Salt',
+  'Ballet', 'Cookie', 'Courgette', 'Italianno', 'Marck Script', 'Style Script', 'Zeyada',
+  // Monospace and technical
+  'JetBrains Mono', 'DM Mono', 'IBM Plex Mono', 'Space Mono', 'Inconsolata', 'Fira Code', 'Share Tech Mono', 'Sono',
+] as const;
+const fontFamilies = [...new Set(FONTS)];
+// Split requests into small, valid CSS2 batches. Request each family's default face
+// so one family with a different weight axis cannot invalidate the entire batch.
+export const FONTS_HREFS = Array.from({ length: Math.ceil(fontFamilies.length / 18) }, (_, i) => {
+  const chunk = fontFamilies.slice(i * 18, (i + 1) * 18);
+  const params = chunk.map(f => `family=${encodeURIComponent(f).replace(/%20/g, '+')}`).join('&');
+  return `https://fonts.googleapis.com/css2?${params}&display=swap`;
+});
 
 export function makeEl(type: ElType, at: { x: number; y: number }, extra: Partial<El> = {}): El {
   const isText = type === 'text';

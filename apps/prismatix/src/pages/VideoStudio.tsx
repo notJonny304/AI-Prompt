@@ -23,6 +23,7 @@ import ShortcutDialog, { useShortcuts } from '../studio/Shortcuts';
 import ExportDialog, { outSize, type ExportOpts } from '../studio/ExportDialog';
 import { hasProxy, makeProxy, proxyFor } from '../studio/proxy';
 import { voiceRanges, type Duck } from '../studio/audio';
+import DriveAssetPicker from '../studio/DriveAssetPicker';
 import { Bookmark, Keyboard, Zap } from 'lucide-react';
 import type { El } from '../studio/types';
 import { ClipPlayer, DEFAULT_CAP, clipEnd, drawCaptions, type Caption, type CapStyle, type VClip } from '../studio/vclips';
@@ -209,9 +210,10 @@ function VideoStudioEditor({ pkey }: { pkey: string }) {
   </div>);
 
   return (
-    <StudioFrame title={h.state.title} onTitle={title => h.live(d => ({ ...d, title }))} {...h}
+    <StudioFrame title={h.state.title} onTitle={title => h.live(d => ({ ...d, title }))} projectId={pkey.slice(9)} {...h}
       actions={<>
-        <AiCreate kind="video" lookKey={pkey} W={W} H={H} onApply={r => { player.stop(); setScrub(null); h.set(d => ({ ...d, title: r.append ? d.title : r.title, frames: r.append ? [...d.frames, ...r.scenes] : r.scenes, active: r.append ? d.frames.length : 0 })); setSel(null); }} />
+        <DriveAssetPicker label="Insert from Drive" onSelect={(src, name) => { const start = +now.toFixed(2); const c: VClip = { id: uid(), name, src, layer: Math.max(-1, ...clips.map(x => x.layer)) + 1, start, in: 0, dur: 5, srcDur: 5, base: { x: 0, y: 0, scale: .5, rot: 0, opacity: 1, vol: 1, speed: 1 }, kf: {}, kind: "image" }; setClips(a => [...a, c]); setSelClip(c.id); setScrub(start); }} />
+        <AiCreate kind="video" lookKey={pkey} W={W} H={H} existingContent={JSON.stringify(h.state).slice(0, 48000)} onApply={r => { player.stop(); setScrub(null); h.set(d => ({ ...d, title: r.append ? d.title : r.title, frames: r.append ? [...d.frames, ...r.scenes] : r.scenes, active: r.append ? d.frames.length : 0 })); setSel(null); }} />
         <select value={h.state.size} onChange={e => h.set(d => ({ ...d, size: e.target.value as Doc['size'] }))} className="h-8 rounded-lg border border-border bg-transparent px-1.5 text-sm" aria-label="Video size">
           {Object.keys(SIZES).map(k => <option key={k} value={k}>{k}</option>)}</select>
         <button className={actBtn} onClick={() => setLib(true)}><Music size={14} /> Audio{tracks.length ? ` (${tracks.length})` : ''}</button>

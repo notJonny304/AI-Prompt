@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { ArrowLeft, Undo2, Redo2 } from 'lucide-react';
 import { cn } from '@project/components/lib/utils';
-import { FONTS_HREF, type Scene } from './types';
+import { FONTS_HREFS, type Scene } from './types';
+import ProjectVersionHistory from '../components/ProjectVersionHistory';
 
 type Hist<D> = { set: (fn: (d: D) => D) => void; live: (fn: (d: D) => D) => void };
 
@@ -30,7 +31,7 @@ export function usePlayer() {
 
 type Props = {
   title: string; onTitle?: (t: string) => void; undo: () => void; redo: () => void; canUndo: boolean; canRedo: boolean;
-  actions?: React.ReactNode; toolbar?: React.ReactNode; left?: React.ReactNode; right?: React.ReactNode; bottom?: React.ReactNode; children: React.ReactNode;
+  projectId?: string; actions?: React.ReactNode; toolbar?: React.ReactNode; left?: React.ReactNode; right?: React.ReactNode; bottom?: React.ReactNode; children: React.ReactNode;
 };
 
 function PanelSizer({ side, value, onChange }: { side: 'left' | 'right'; value: number; onChange: (v: number) => void }) {
@@ -41,13 +42,13 @@ function PanelSizer({ side, value, onChange }: { side: 'left' | 'right'; value: 
   </label>;
 }
 
-export default function StudioFrame({ title, onTitle, undo, redo, canUndo, canRedo, actions, toolbar, left, right, bottom, children }: Props) {
+export default function StudioFrame({ title, onTitle, undo, redo, canUndo, canRedo, projectId, actions, toolbar, left, right, bottom, children }: Props) {
   const [panel, setPanel] = useState<'canvas' | 'left' | 'right'>('canvas');
   const [leftWidth, setLeftWidth] = useState(176);
   const [rightWidth, setRightWidth] = useState(240);
   return (
     <div className="mx-auto max-w-[1700px] px-3 pb-6 pt-2 sm:px-6">
-      <link rel="stylesheet" href={FONTS_HREF} />
+      {FONTS_HREFS.map(href => <link key={href} rel="stylesheet" href={href} />)}
       <div className="flex h-[calc(100dvh-6rem)] min-h-[560px] flex-col overflow-hidden rounded-2xl border border-border bg-card/70 shadow-2xl backdrop-blur">
         <header className="flex flex-wrap items-center gap-1.5 border-b border-border px-2 py-1.5">
           <Link to="/studio" className="inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"><ArrowLeft size={15} /> Studio</Link>
@@ -57,15 +58,15 @@ export default function StudioFrame({ title, onTitle, undo, redo, canUndo, canRe
           <button onClick={redo} disabled={!canRedo} className="rounded-md p-1.5 hover:bg-accent disabled:opacity-30" title="Redo (Ctrl+Y)"><Redo2 size={15} /></button>
           {left && <PanelSizer side="left" value={leftWidth} onChange={setLeftWidth} />}
           {right && <PanelSizer side="right" value={rightWidth} onChange={setRightWidth} />}
-          <div className="ml-auto flex flex-wrap items-center gap-1.5">{actions}</div>
+          <div className="ml-auto flex flex-wrap items-center gap-1.5">{projectId && <ProjectVersionHistory projectId={projectId} />}{actions}</div>
         </header>
         {toolbar}
         <div className="flex border-b border-border md:hidden">{(['left', 'canvas', 'right'] as const).filter(k => k === 'canvas' || (k === 'left' ? left : right)).map(k => (
           <button key={k} onClick={() => setPanel(k)} className={cn('flex-1 py-1.5 text-xs capitalize', panel === k ? 'text-primary' : 'text-muted-foreground')}>{k === 'left' ? 'Pages' : k === 'right' ? 'Edit' : 'Canvas'}</button>))}</div>
         <div className="flex min-h-0 flex-1">
-          {left && <aside style={{ width: `min(100%, ${leftWidth}px)`, flexBasis: `min(100%, ${leftWidth}px)`, borderRightWidth: leftWidth === 0 ? 0 : undefined }} className={cn('shrink-0 overflow-y-auto border-r border-border', panel === 'left' ? 'block' : 'hidden', 'md:block')}>{left}</aside>}
+          {left && leftWidth > 0 && <aside style={{ width: `min(100%, ${leftWidth}px)`, flexBasis: `min(100%, ${leftWidth}px)` }} className={cn('min-w-0 shrink-0 overflow-x-hidden overflow-y-auto border-r border-border', panel === 'left' ? 'block' : 'hidden', 'md:block')}>{left}</aside>}
           <main className={cn('relative min-w-0 flex-1 bg-[hsl(var(--well))] md:block', panel === 'canvas' ? 'block' : 'hidden')}>{children}</main>
-          {right && <aside style={{ width: `min(100%, ${rightWidth}px)`, flexBasis: `min(100%, ${rightWidth}px)`, borderLeftWidth: rightWidth === 0 ? 0 : undefined }} className={cn('shrink-0 overflow-y-auto border-l border-border', panel === 'right' ? 'block' : 'hidden', 'md:block')}>{right}</aside>}
+          {right && rightWidth > 0 && <aside style={{ width: `min(100%, ${rightWidth}px)`, flexBasis: `min(100%, ${rightWidth}px)` }} className={cn('min-w-0 shrink-0 overflow-x-hidden overflow-y-auto border-l border-border', panel === 'right' ? 'block' : 'hidden', 'md:block')}>{right}</aside>}
         </div>
         {bottom}
       </div>

@@ -11,6 +11,7 @@ import { useHistory } from '../studio/useHistory';
 import { prepare, download } from '../studio/canvas';
 import { drawEl } from '../studio/canvas';
 import { makeEl, makeScene, solid, type Scene } from '../studio/types';
+import DriveAssetPicker from '../studio/DriveAssetPicker';
 
 type Doc = { title: string; scene: Scene };
 const init = (): Doc => ({
@@ -51,8 +52,9 @@ function WhiteboardEditor({ pkey }: { pkey: string }) {
   };
 
   return (
-    <StudioFrame title={h.state.title} onTitle={title => h.live(d => ({ ...d, title }))} {...h}
+    <StudioFrame title={h.state.title} onTitle={title => h.live(d => ({ ...d, title }))} projectId={pkey.slice(9)} {...h}
       actions={<>
+        <DriveAssetPicker label="Insert from Drive" onSelect={(src, name) => { const el = makeEl("image", { x: center.current.x - 120, y: center.current.y - 100 }, { w: 240, h: 200, src, elName: name }); ops.set(s => ({ ...s, els: [...s.els, el] })); setSel(el.id); }} />
         <button className={actBtn} onClick={() => setConfirm(true)}><Trash2 size={14} /> Clear</button>
         <button className={primaryBtn} onClick={exportPng}><Download size={14} /> Export PNG</button>
       </>}

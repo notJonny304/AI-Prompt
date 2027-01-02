@@ -13,7 +13,8 @@ import { useHistory } from '../studio/useHistory';
 import { exportPng } from '../studio/canvas';
 import { POSTER_TEMPLATES } from '../studio/templates';
 import TemplateGallery from '../studio/TemplateGallery';
-import { type Scene } from '../studio/types';
+import DriveAssetPicker from '../studio/DriveAssetPicker';
+import { makeEl, type Scene } from '../studio/types';
 
 export const RATIOS = [
   { id: '1:1', label: 'Square 1:1', w: 1, h: 1 }, { id: '4:5', label: 'Portrait 4:5 (Instagram)', w: 4, h: 5 }, { id: '2:3', label: 'Poster 2:3', w: 2, h: 3 },
@@ -58,9 +59,10 @@ function PosterEditor({ pkey }: { pkey: string }) {
   const galleryItems = useCallback(() => templates(W, H), [W, H]);
 
   return (
-    <StudioFrame title={h.state.title} onTitle={title => h.live(d => ({ ...d, title }))} {...h}
+    <StudioFrame title={h.state.title} onTitle={title => h.live(d => ({ ...d, title }))} projectId={pkey.slice(9)} {...h}
       actions={<>
-        <AiCreate kind="poster" lookKey={pkey} W={W} H={H} onApply={r => { h.set(d => ({ ...d, title: r.title, scene: r.scenes[0] })); setSel(null); }} />
+        <DriveAssetPicker label="Insert from Drive" onSelect={(src, name) => { const el = makeEl("image", { x: W * .2, y: H * .18 }, { w: W * .6, h: H * .64, src, elName: name, anim: "fade", delay: 0, dur: .8, radius: 12, shadow: 12 }); ops.set(s => ({ ...s, els: [...s.els, el] })); setSel(el.id); }} />
+        <AiCreate kind="poster" lookKey={pkey} W={W} H={H} existingContent={JSON.stringify(h.state).slice(0, 48000)} onApply={r => { h.set(d => ({ ...d, title: r.title, scene: r.scenes[0] })); setSel(null); }} />
         <DropdownMenu><DropdownMenuTrigger className={actBtn}>{ratio ? ratio.id : `${h.state.cw}:${h.state.ch}`} size</DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="max-h-[70vh] overflow-y-auto">
             {RATIOS.map(r => <DropdownMenuItem key={r.id} onClick={() => setRatio(r.id)} className={cn(r.id === h.state.ratio && 'text-primary')}>

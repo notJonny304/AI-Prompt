@@ -27,14 +27,28 @@ export const PALETTES: Palette[] = [
 ];
 const F = (id: string, tags: string, head: string, body: string, weight = 700, width = .56): Fonts => ({ id, tags: tags.split(' '), head, body, weight, width });
 export const FONT_PAIRS: Fonts[] = [
-  F('grotesk', 'modern tech', 'Space Grotesk', 'Plus Jakarta Sans'), F('outfit', 'modern', 'Outfit', 'Inter'), F('syne', 'modern display', 'Syne', 'Sora', 700, .64),
-  F('sora', 'modern tech', 'Sora', 'Nunito', 700, .62), F('playfair', 'serif', 'Playfair Display', 'Lora'), F('fraunces', 'serif', 'Fraunces', 'Inter'),
-  F('dmserif', 'serif', 'DM Serif Display', 'Nunito', 400), F('cormorant', 'serif', 'Cormorant Garamond', 'Josefin Sans', 700, .5),
-  F('abril', 'serif display', 'Abril Fatface', 'Josefin Sans', 400), F('bebas', 'display', 'Bebas Neue', 'Inter', 400, .44), F('anton', 'display', 'Anton', 'Sora', 400, .52),
-  F('archivo', 'display', 'Archivo Black', 'Nunito', 400, .68), F('righteous', 'display tech', 'Righteous', 'Outfit', 400, .62),
-  F('orbitron', 'tech', 'Orbitron', 'Space Grotesk', 700, .76), F('mono', 'tech', 'JetBrains Mono', 'Inter', 700, .62),
-  F('pacifico', 'handwritten', 'Pacifico', 'Nunito', 400, .55), F('lobster', 'handwritten', 'Lobster', 'Lora', 400, .46),
-  F('marker', 'handwritten', 'Permanent Marker', 'Nunito', 400, .66), F('caveat', 'handwritten', 'Caveat', 'Josefin Sans', 700, .46),
+  F('grotesk', 'modern clean minimal professional corporate sans', 'Space Grotesk', 'Plus Jakarta Sans'), F('outfit', 'modern clean minimal professional corporate sans', 'Outfit', 'Inter'), F('syne', 'modern display artistic fashion creative', 'Syne', 'Sora', 700, .64),
+  F('sora', 'modern tech clean professional', 'Sora', 'Nunito', 700, .62), F('playfair', 'serif elegant fancy luxury sophisticated formal wedding editorial classic', 'Playfair Display', 'Lora'), F('fraunces', 'serif elegant fancy luxury editorial vintage sophisticated', 'Fraunces', 'Inter'),
+  F('dmserif', 'serif elegant luxury fancy formal editorial', 'DM Serif Display', 'Nunito', 400), F('cormorant', 'serif elegant fancy luxury wedding romantic classic refined', 'Cormorant Garamond', 'Josefin Sans', 700, .5),
+  F('abril', 'serif display fancy luxury editorial fashion dramatic', 'Abril Fatface', 'Josefin Sans', 400), F('bebas', 'display bold condensed athletic poster impact sports', 'Bebas Neue', 'Inter', 400, .44), F('anton', 'display bold condensed poster impact sports', 'Anton', 'Sora', 400, .52),
+  F('archivo', 'display', 'Archivo Black', 'Nunito', 400, .68), F('righteous', 'display tech retro playful bold', 'Righteous', 'Outfit', 400, .62),
+  F('orbitron', 'tech futuristic sci-fi digital geometric', 'Orbitron', 'Space Grotesk', 700, .76), F('mono', 'tech futuristic code technical minimal', 'JetBrains Mono', 'Inter', 700, .62),
+  F('pacifico', 'handwritten script fancy playful romantic wedding casual', 'Pacifico', 'Nunito', 400, .55), F('lobster', 'handwritten script retro vintage fancy playful', 'Lobster', 'Lora', 400, .46),
+  F('marker', 'handwritten bold street urban casual marker', 'Permanent Marker', 'Nunito', 400, .66), F('caveat', 'handwritten casual friendly personal playful', 'Caveat', 'Josefin Sans', 700, .46),
+  F('montserrat', 'modern display', 'Montserrat', 'Open Sans'), F('poppins', 'modern', 'Poppins', 'Roboto'), F('manrope', 'modern', 'Manrope', 'DM Sans'),
+  F('urbanist', 'modern', 'Urbanist', 'Figtree'), F('raleway', 'modern display', 'Raleway', 'Lato'), F('oswald', 'display', 'Oswald', 'Roboto'),
+  F('barlow', 'modern display', 'Barlow Condensed', 'Barlow'), F('league-spartan', 'display', 'League Spartan', 'Work Sans'),
+  F('archivo-narrow', 'display', 'Archivo Narrow', 'Source Sans 3'), F('unbounded', 'display tech', 'Unbounded', 'Space Grotesk'),
+  F('bungee', 'display', 'Bungee', 'Inter'), F('teko', 'display tech', 'Teko', 'Roboto'), F('rajdhani', 'tech', 'Rajdhani', 'Exo 2'),
+  F('chakra', 'tech', 'Chakra Petch', 'IBM Plex Sans'), F('press-start', 'tech display', 'Press Start 2P', 'Space Mono', 400, .7),
+  F('newsreader', 'serif', 'Newsreader', 'Inter'), F('eb-garamond', 'serif', 'EB Garamond', 'Libre Franklin'),
+  F('spectral', 'serif', 'Spectral', 'Source Sans 3'), F('bodoni', 'serif display', 'Bodoni Moda', 'Manrope', 700, .5),
+  F('gloock', 'serif display', 'Gloock', 'DM Sans', 400, .6), F('young-serif', 'serif display', 'Young Serif', 'Work Sans', 400, .6),
+  F('cinzel', 'serif display', 'Cinzel', 'Montserrat'), F('crimson', 'serif', 'Crimson Text', 'Work Sans'),
+  F('fredoka', 'playful display', 'Fredoka', 'Nunito Sans'), F('baloo', 'playful display', 'Baloo 2', 'Quicksand'),
+  F('comfortaa', 'playful', 'Comfortaa', 'Nunito'), F('quicksand', 'playful', 'Quicksand', 'Varela Round'),
+  F('dancing', 'handwritten', 'Dancing Script', 'Lato', 700, .5), F('kalam', 'handwritten', 'Kalam', 'Nunito'),
+  F('patrick', 'handwritten', 'Patrick Hand', 'DM Sans'), F('amatic', 'handwritten display', 'Amatic SC', 'Josefin Sans', 700, .5),
 ];
 const M = (id: string, enter: AnimId[], text: TextAnimId[], loop: AnimId[], transitions: Transition[], ease: Ease): Motion => ({ id, enter, text, loop, transitions, ease });
 export const MOTIONS: Motion[] = [
@@ -49,15 +63,36 @@ export const MOTIONS: Motion[] = [
 
 export const OPTIONS = {
   colors: ['dark', 'light', 'vivid', 'pastel', 'neon', 'earthy', 'warm'],
-  fonts: ['modern', 'serif', 'display', 'tech', 'handwritten'],
+  fonts: ['modern', 'serif', 'display', 'tech', 'handwritten', 'fancy', 'luxury', 'vintage', 'playful', 'editorial', 'bold'], 
   background: [...BACKGROUNDS],
   motion: MOTIONS.map(m => m.id),
 };
 export type Choices = { colors: string; fonts: string; background: string; motion: string; tone: string };
 
+/** Translate natural-language design requests into typography categories before choosing a font pair. */
+export function inferFontStyle(request: string, tone = ''): string {
+  const s = `${request} ${tone}`.toLowerCase();
+  const has = (...words: string[]) => words.some(w => s.includes(w));
+  if (has('futuristic', 'sci-fi', 'cyberpunk', 'space age', 'digital', 'techno')) return 'tech';
+  if (has('fancy', 'luxury', 'luxurious', 'high-end', 'high end', 'opulent', 'glamorous', 'wedding', 'royal', 'premium', 'sophisticated', 'elegant')) return 'fancy';
+  if (has('vintage', 'retro', 'nostalgic', 'old-fashioned', 'antique', 'classic')) return 'vintage';
+  if (has('fashion', 'editorial', 'magazine', 'fashionable', 'runway')) return 'editorial';
+  if (has('playful', 'cute', 'kids', 'child', 'fun', 'whimsical', 'friendly')) return 'playful';
+  if (has('handwritten', 'hand written', 'script', 'calligraphy', 'cursive', 'personal note')) return 'handwritten';
+  if (has('bold', 'impactful', 'strong', 'sport', 'sports', 'energetic', 'poster')) return 'bold';
+  if (has('minimal', 'clean', 'modern', 'corporate', 'professional', 'simple')) return 'modern';
+  if (has('academic', 'book', 'literary', 'traditional', 'formal', 'serious')) return 'serif';
+  return '';
+}
+
 /** What a tone leans towards when an option is left on "Surprise me". */
 const TONE: Record<string, { colors?: string[]; fonts?: string[]; motion?: string[] }> = {
-  'Elegant and minimal': { colors: ['light', 'dark'], fonts: ['serif', 'modern'], motion: ['calm', 'editorial', 'cinematic'] },
+  'Elegant and minimal': { colors: ['light', 'dark'], fonts: ['elegant', 'serif', 'modern'], motion: ['calm', 'editorial', 'cinematic'] },
+  'Fancy and luxurious': { colors: ['light', 'dark', 'warm'], fonts: ['fancy', 'luxury', 'elegant'], motion: ['calm', 'editorial', 'cinematic'] },
+  'Vintage and nostalgic': { colors: ['warm', 'earthy'], fonts: ['vintage', 'serif', 'handwritten'], motion: ['editorial', 'calm'] },
+  'Bold and impactful': { colors: ['vivid', 'dark'], fonts: ['bold', 'display'], motion: ['lively', 'cinematic'] },
+  'Futuristic and sci-fi': { colors: ['dark', 'neon'], fonts: ['tech', 'futuristic'], motion: ['techy', 'cinematic'] },
+  'Editorial and fashion': { colors: ['light', 'dark'], fonts: ['editorial', 'elegant', 'serif'], motion: ['editorial', 'cinematic'] },
   'Playful and colorful': { colors: ['vivid', 'pastel'], fonts: ['handwritten', 'display'], motion: ['playful', 'lively'] },
   'Corporate and clear': { colors: ['light', 'dark'], fonts: ['modern', 'serif'], motion: ['calm', 'editorial'] },
   'Cinematic and dark': { colors: ['dark', 'neon'], fonts: ['serif', 'display'], motion: ['cinematic'] },

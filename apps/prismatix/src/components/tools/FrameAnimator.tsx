@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Brush, Eraser, Minus, Square, Circle, Plus, Copy, Trash2, Play, Pause, SkipBack, SkipForward, Download, Sparkles, Layers, Eye } from 'lucide-react';
 import { toast } from 'sonner';
+import ProjectVersionHistory from '../ProjectVersionHistory';
 import AiAnimation, { type Plan } from './AiAnimation';
 import { dataKey, drive, loadData, useProjectId } from '../../lib/drive';
 
@@ -69,7 +70,7 @@ export default function FrameAnimator(){
   const exportPng=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d')!;ctx.fillStyle=background;ctx.fillRect(0,0,W,H);const img=new Image();img.onload=()=>{ctx.drawImage(img,0,0,W,H);const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='prismatix-frame.png';a.click();};img.src=current?.image||blank();};
   const exportSheet=()=>{const c=document.createElement('canvas');c.width=W*frames.length;c.height=H;const ctx=c.getContext('2d')!;let i=0;const next=()=>{if(i>=frames.length){const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='prismatix-sprite-sheet.png';a.click();return;}const img=new Image();img.onload=()=>{ctx.fillStyle=background;ctx.fillRect(i*W,0,W,H);ctx.drawImage(img,i*W,0,W,H);i++;next();};img.src=frames[i].image||blank();};next();};
   return <div className="space-y-4">
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-3"><div><h2 className="font-semibold">Frame Animator</h2><p className="text-xs text-muted-foreground">Draw frame by frame · autosaves to Prismatix Drive</p></div><button onClick={()=>setShowAI(v=>!v)} className="inline-flex items-center gap-2 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground"><Sparkles size={15}/> {showAI?'Close AI':'AI animation generator'}</button></div>
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-3"><div><h2 className="font-semibold">Frame Animator</h2><p className="text-xs text-muted-foreground">Draw frame by frame · autosaves to Prismatix Drive</p></div><div className="flex items-center gap-2">{projectId&&<ProjectVersionHistory projectId={projectId}/>}<button onClick={()=>setShowAI(v=>!v)} className="inline-flex items-center gap-2 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground"><Sparkles size={15}/> {showAI?'Close AI':'AI animation generator'}</button></div></div>
     {showAI&&<div className="rounded-xl border border-primary/30 bg-card p-3"><AiAnimation onApply={applyAI}/></div>}
     <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-card p-3">
       {([{id:'pen',icon:Brush,label:'Pen'},{id:'eraser',icon:Eraser,label:'Eraser'},{id:'line',icon:Minus,label:'Line'},{id:'rect',icon:Square,label:'Rectangle'},{id:'ellipse',icon:Circle,label:'Ellipse'}] as const).map(t=><button key={t.id} onClick={()=>setTool(t.id)} className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm ${tool===t.id?'border-primary bg-primary/10 text-primary':'border-border'}`}><t.icon size={15}/>{t.label}</button>)}

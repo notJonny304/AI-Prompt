@@ -15,13 +15,13 @@ import { ArrowLeft, Search, Download, Maximize2, Minimize2, PanelLeft, ListTree,
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@project/components/ui/dropdown-menu';
 import { cn } from '@project/components/lib/utils';
 import { DOC_FONTS, PAPERS, WIDTHS, useDocs, type Doc, type Paper, type Width } from '../docs/store';
+import { FONTS_HREFS } from '../studio/types';
 import Toolbar from '../docs/Toolbar';
 import SlashMenu from '../docs/SlashMenu';
 import AiMenu, { useAi } from '../docs/AiMenu';
 import { FindBar, Outline, Stats } from '../docs/Panels';
 import DocList from '../docs/DocList';
-
-const FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;700&family=IBM+Plex+Mono&family=Comic+Neue:wght@400;700&display=swap';
+import DriveAssetPicker from '../studio/DriveAssetPicker';
 
 export default function Docs() {
   const { docs, setDocs, update } = useDocs();
@@ -30,13 +30,14 @@ export default function Docs() {
   useEffect(() => { if (search.p && docs.some(d => d.id === String(search.p))) setActiveId(String(search.p)); }, [search.p]);
   const doc = docs.find(d => d.id === activeId) ?? docs[0];
   const [side, setSide] = useState(true);
+  const [listWidth, setListWidth] = useState(256);
   const [focus, setFocus] = useState(false);
   useEffect(() => { dispatchEvent(new CustomEvent('pmx-doc-open', { detail: doc.id })); }, [doc.id]);
   return (
     <div className={cn('mx-auto max-w-[1700px] px-3 pb-6 pt-2 sm:px-6', focus && 'fixed inset-0 z-[90] max-w-none bg-background p-0 sm:px-0')}>
-      <link rel="stylesheet" href={FONTS_HREF} />
+      {FONTS_HREFS.map(href => <link key={href} rel="stylesheet" href={href} />)}
       <div className={cn('relative flex h-[calc(100dvh-6rem)] min-h-[560px] overflow-hidden rounded-2xl border border-border bg-card/70 shadow-2xl backdrop-blur', focus && 'h-[100dvh] rounded-none border-0')}>
-        {side && !focus && <DocList docs={docs} setDocs={setDocs} active={doc.id} open={setActiveId} onClose={() => setSide(false)} />}
+        {side && !focus && listWidth > 0 && <DocList width={listWidth} docs={docs} setDocs={setDocs} active={doc.id} open={setActiveId} onClose={() => setSide(false)} />}
         <DocEditor key={doc.id} doc={doc} update={p => update(doc.id, p)} side={side} toggleSide={() => setSide(!side)} focus={focus} setFocus={setFocus} />
       </div>
     </div>
@@ -46,11 +47,12 @@ export default function Docs() {
 function download(name: string, data: string, type: string) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; a.click();
 }
-const page = (doc: Doc, html: string) => `<!doctype html><html><head><meta charset="utf-8"><title>${doc.title.replace(/</g, '&lt;')}</title><link rel="stylesheet" href="${FONTS_HREF}"><style>body{font-family:"${doc.font}",system-ui,sans-serif;max-width:760px;margin:48px auto;padding:0 24px;line-height:1.65;color:#1f2330}img{max-width:100%}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd5e1;padding:6px 10px;text-align:left}th{background:#f1f5f9}blockquote{border-left:3px solid #0891b2;margin:0;padding:4px 16px;color:#475569}pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px}ul[data-type=taskList]{list-style:none;padding-left:4px}ul[data-type=taskList] li{display:flex;gap:8px}mark{border-radius:3px;padding:0 2px}</style></head><body>${html}</body></html>`;
+const page = (doc: Doc, html: string) => `<!doctype html><html><head><meta charset="utf-8"><title>${doc.title.replace(/</g, '&lt;')}</title>${FONTS_HREFS.map(href => `<link rel="stylesheet" href="${href}">`).join('')}<style>body{font-family:"${doc.font}",system-ui,sans-serif;max-width:760px;margin:48px auto;padding:0 24px;line-height:1.65;color:#1f2330}img{max-width:100%}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd5e1;padding:6px 10px;text-align:left}th{background:#f1f5f9}blockquote{border-left:3px solid #0891b2;margin:0;padding:4px 16px;color:#475569}pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px}ul[data-type=taskList]{list-style:none;padding-left:4px}ul[data-type=taskList] li{display:flex;gap:8px}mark{border-radius:3px;padding:0 2px}</style></head><body>${html}</body></html>`;
 
 function DocEditor({ doc, update, side, toggleSide, focus, setFocus }: { doc: Doc; update: (p: Partial<Doc>) => void; side: boolean; toggleSide: () => void; focus: boolean; setFocus: (f: boolean) => void }) {
   const [find, setFind] = useState(false);
   const [outline, setOutline] = useState(true);
+  const [outlineWidth, setOutlineWidth] = useState(224);
   const editor = useEditor({
     extensions: [
       StarterKit.configure({ link: { openOnClick: false, autolink: true } }), TextStyleKit, Highlight.configure({ multicolor: true }),
@@ -74,12 +76,12 @@ function DocEditor({ doc, update, side, toggleSide, focus, setFocus }: { doc: Do
     addEventListener('keydown', on); return () => removeEventListener('keydown', on);
   }, [focus, setFocus]);
   if (!editor) return null;
-  return <EditorBody editor={editor} doc={doc} update={update} side={side} toggleSide={toggleSide} focus={focus} setFocus={setFocus} find={find} setFind={setFind} outline={outline} setOutline={setOutline} />;
+  return <EditorBody editor={editor} doc={doc} update={update} side={side} toggleSide={toggleSide} focus={focus} setFocus={setFocus} find={find} setFind={setFind} outline={outline} setOutline={setOutline} outlineWidth={outlineWidth} setOutlineWidth={setOutlineWidth} />;
 }
 
-type BodyProps = { editor: Editor; doc: Doc; update: (p: Partial<Doc>) => void; side: boolean; toggleSide: () => void; focus: boolean; setFocus: (f: boolean) => void; find: boolean; setFind: (f: boolean) => void; outline: boolean; setOutline: (o: boolean) => void };
+type BodyProps = { editor: Editor; doc: Doc; update: (p: Partial<Doc>) => void; side: boolean; toggleSide: () => void; focus: boolean; setFocus: (f: boolean) => void; find: boolean; setFind: (f: boolean) => void; outline: boolean; setOutline: (o: boolean) => void; outlineWidth: number; setOutlineWidth: (w: number) => void };
 
-function EditorBody({ editor, doc, update, side, toggleSide, focus, setFocus, find, setFind, outline, setOutline }: BodyProps) {
+function EditorBody({ editor, doc, update, side, toggleSide, focus, setFocus, find, setFind, outline, setOutline, outlineWidth, setOutlineWidth }: BodyProps) {
   const ai = useAi(editor);
   const paper = PAPERS[doc.paper];
   const iconBtn = 'grid h-8 w-8 place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground';
@@ -92,6 +94,7 @@ function EditorBody({ editor, doc, update, side, toggleSide, focus, setFocus, fi
         <input value={doc.title} onChange={e => update({ title: e.target.value })} aria-label="Document title" className="min-w-0 flex-1 rounded-md bg-transparent px-2 py-1 text-base font-semibold hover:bg-accent/50 focus:bg-accent/50 focus:outline-none" />
         <button onClick={() => setFind(!find)} className={iconBtn} title="Find & replace (Ctrl+F)"><Search size={16} /></button>
         <button onClick={() => setOutline(!outline)} className={cn(iconBtn, 'hidden xl:grid')} title="Outline"><ListTree size={16} className={outline ? 'text-primary' : ''} /></button>
+        <label className="hidden items-center gap-1 text-[10px] text-muted-foreground xl:flex">Outline width <input aria-label="Outline sidebar width" type="range" min={0} max={480} step={4} value={outlineWidth} onChange={e => setOutlineWidth(+e.target.value)} className="w-20 accent-[hsl(var(--primary))]" />{outlineWidth}px</label>
         <DropdownMenu><DropdownMenuTrigger className={iconBtn} title="Page setup"><Settings2 size={16} /></DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-52">
             <DropdownMenuLabel>Paper</DropdownMenuLabel>
@@ -109,7 +112,8 @@ function EditorBody({ editor, doc, update, side, toggleSide, focus, setFocus, fi
             <DropdownMenuItem onClick={() => download(`${doc.title}.html`, page(doc, editor.getHTML()), 'text/html')}>Web page (.html)</DropdownMenuItem>
             <DropdownMenuItem onClick={() => download(`${doc.title}.txt`, editor.getText(), 'text/plain')}>Plain text (.txt)</DropdownMenuItem>
           </DropdownMenuContent></DropdownMenu>
-        <AiCreate kind="doc" onApply={r => {
+        <DriveAssetPicker onSelect={(src, name) => editor.chain().focus().setImage({ src, alt: name, title: name }).run()} />
+        <AiCreate kind="doc" existingContent={editor.getHTML().slice(0, 48000)} onApply={r => {
           if (r.append) editor.chain().focus('end').insertContent(r.html).run();
           else { editor.chain().focus().setContent(r.html, { emitUpdate: true }).run(); update({ title: r.title, ...r.style }); }
         }} />
@@ -123,7 +127,7 @@ function EditorBody({ editor, doc, update, side, toggleSide, focus, setFocus, fi
             <EditorContent editor={editor} />
           </div>
         </div>
-        {outline && !focus && <aside className="hidden w-56 shrink-0 overflow-auto border-l border-border p-3 xl:block"><h4 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Outline</h4><Outline editor={editor} /></aside>}
+        {outline && !focus && outlineWidth > 0 && <aside style={{ width: `min(100%, ${outlineWidth}px)`, flexBasis: `min(100%, ${outlineWidth}px)` }} className="hidden min-w-0 shrink-0 overflow-x-hidden overflow-y-auto border-l border-border p-3 xl:block"><h4 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Outline</h4><Outline editor={editor} /></aside>}
       </div>
       <footer className="flex items-center justify-between border-t border-border px-3 py-1.5 text-[11px] text-muted-foreground"><Stats editor={editor} /><span>Autosaved · type “/” for blocks</span></footer>
       <SlashMenu editor={editor} onAi={() => ai.run('continue', 'Continue writing')} />
